@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>접근성·사용성 지침 — 디자인 레퍼런스 허브</title>
+<style>
+:root{
+  --bg:#f7f7f5;--surface:#ffffff;--surface2:#efeeea;--text:#1c1c1a;--muted:#5c5c57;--border:#d9d8d2;
+  --accent:#1f5fbf;--on-accent:#ffffff;--accent-soft:#e4edfb;--warn:#8a4b00;--warn-soft:#fbefd9;--ok:#1d6b3a;--ok-soft:#e1f3e7;
+  --radius:10px;--gap:16px;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#141416;--surface:#1d1d21;--surface2:#26262b;--text:#ececea;--muted:#a8a8a3;--border:#3a3a41;
+  --accent:#8ab4ff;--on-accent:#0d1b33;--accent-soft:#1f2c45;--warn:#f0b86a;--warn-soft:#3a2c14;--ok:#7fd49b;--ok-soft:#17301f;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141416;--surface:#1d1d21;--surface2:#26262b;--text:#ececea;--muted:#a8a8a3;--border:#3a3a41;
+    --accent:#8ab4ff;--on-accent:#0d1b33;--accent-soft:#1f2c45;--warn:#f0b86a;--warn-soft:#3a2c14;--ok:#7fd49b;--ok-soft:#17301f;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+button,select,input{font:inherit;color:inherit}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:8px 12px;z-index:50}
+.skip:focus{left:8px;top:8px}
+header.site{background:var(--surface);border-bottom:1px solid var(--border)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 20px;max-width:1500px;margin:0 auto}
+.brand{font-weight:700;text-decoration:none;color:var(--text);margin-right:8px}
+nav.topics{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+nav.topics a{white-space:nowrap;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--muted);min-height:36px;display:inline-flex;align-items:center}
+nav.topics a:hover{background:var(--surface2);color:var(--text)}
+nav.topics a[aria-current="page"]{background:var(--accent-soft);color:var(--text);font-weight:600}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+main{max-width:1500px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:1.7rem;line-height:1.3;margin:0 0 8px}
+.intro{color:var(--muted);max-width:75ch;margin:0 0 20px}
+.controls{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end}
+.field{display:flex;flex-direction:column;gap:2px;font-size:.85rem;color:var(--muted)}
+.field input,.field select{min-height:40px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font-size:1rem;max-width:min(320px,86vw)}
+.field.search input{width:min(340px,86vw)}
+.count{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);align-self:center}
+.toc{margin:16px 0}
+.toc summary{cursor:pointer;font-weight:600;padding:6px 0}
+.toc ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.toc a{display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--text);background:var(--surface);font-size:.9rem}
+.toc a span{color:var(--muted);margin-left:4px}
+section.group{margin-top:32px;content-visibility:auto;contain-intrinsic-size:auto 600px}
+section.group>h2{font-size:1.2rem;margin:0 0 12px;display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--border);padding-bottom:6px}
+section.group>h2 span{font-size:.9rem;color:var(--muted);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:var(--gap);align-items:start}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(430px,100%),1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-size:1.02rem;line-height:1.4;margin:0}
+.card h3 a{color:var(--text)}
+.sub{color:var(--muted);font-size:.9rem;margin:0}
+.lead{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.badge{font-size:.8rem;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.badge.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.badge.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.badge.info{background:var(--accent-soft);color:var(--text);border-color:transparent}
+.tags{color:var(--muted);font-size:.85rem;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.hint{color:var(--muted);font-size:.85rem;margin:0}
+details.more{border-top:1px solid var(--border);padding-top:8px}
+details.more summary{cursor:pointer;color:var(--accent);font-size:.92rem;min-height:28px}
+.blk{margin:10px 0 0}
+.blk h4{font-size:.85rem;color:var(--muted);margin:0 0 2px;font-weight:600}
+.blk p{margin:0}
+.blk ul{margin:0;padding-left:1.2em}
+.blk li{margin:2px 0}
+.empty{padding:40px 0;color:var(--muted)}
+#more{margin-top:24px}
+#more[hidden]{display:none}
+/* 색 세트 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.sw{border-radius:8px;padding:8px;font-size:.75rem;line-height:1.3;border:1px solid var(--border);min-height:56px;display:flex;flex-direction:column;justify-content:flex-end}
+.sw b{font-weight:600}
+.mini{border-radius:10px;border:1px solid var(--p-border,var(--border));background:var(--p-bg);color:var(--p-text);padding:12px;font-size:.85rem;display:flex;flex-direction:column;gap:8px}
+.mini .panel{background:var(--p-surface);border:1px solid var(--p-border);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.mini .t{font-weight:700;font-size:.95rem}
+.mini .m{color:var(--p-muted)}
+.mini .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mini .pb{background:var(--p-primary);color:var(--p-on);border-radius:6px;padding:4px 10px;font-weight:600}
+.mini .lk{color:var(--p-accent);text-decoration:underline}
+.mini .pill{border-radius:999px;padding:1px 8px;border:1.5px solid currentColor;font-size:.75rem}
+table.ct{border-collapse:collapse;font-size:.85rem;width:100%}
+table.ct th,table.ct td{text-align:left;padding:3px 6px;border-bottom:1px solid var(--border)}
+table.ct td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 요소 모듈·애니메이션 */
+.btn.sm{min-height:30px;padding:2px 10px;font-size:.85rem}
+.modtools{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:end;margin:0 0 16px;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.guide{margin:0 0 16px;max-width:95ch}
+.guide summary{cursor:pointer;font-weight:600;padding:6px 0}
+.guide h3{font-size:1rem;margin:16px 0 4px}
+.guide p{margin:4px 0}
+.grid.mods{grid-template-columns:repeat(auto-fill,minmax(min(520px,100%),1fr))}
+.ginfo{margin:0 0 12px;max-width:95ch}
+.ginfo>p{margin:0 0 4px}
+.stage{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface2);display:flex;justify-content:center}
+.stage iframe{border:0;width:100%;display:block;background:#fff}
+img.cap{display:block;max-width:100%;height:auto;border:1px solid var(--border);border-radius:8px;margin:8px 0}
+.stage .ph{display:flex;align-items:center;justify-content:center;width:100%;color:var(--muted);font-size:.9rem}
+.mtools{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.codetabs{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.rtc{margin:8px 0 0;font-size:.88rem;color:var(--muted)}
+.rtc.ok{color:var(--ok)}
+.rtc.bad{color:var(--warn)}
+pre.code{margin:0;padding:12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;overflow:auto;max-height:380px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:2;word-break:normal;overflow-wrap:normal}
+#tray{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:8px 12px;background:var(--surface);border:1px solid var(--accent);border-radius:12px;box-shadow:0 6px 24px rgb(0 0 0 / .25);max-width:calc(100vw - 24px)}
+#tray[hidden]{display:none}
+#asm{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column}
+#asm[hidden]{display:none}
+#asm .asmhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border);background:var(--surface)}
+#asm .asmhead strong{flex:1;min-width:140px}
+#asm .asmbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(240px,320px) 1fr}
+#asm .asmlist{overflow:auto;padding:12px;border-right:1px solid var(--border);margin:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+#asm .asmlist li{border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--surface);display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+#asm .asmstage{background:var(--surface2);display:flex;justify-content:center;min-height:0}
+#asm .asmstage iframe{border:0;width:100%;height:100%;background:#fff}
+@media (max-width:900px){#asm .asmbody{grid-template-columns:1fr;grid-template-rows:minmax(120px,30vh) 1fr}#asm .asmlist{border-right:0;border-bottom:1px solid var(--border)}}
+/* 미리보기 */
+#pv{position:fixed;top:0;right:0;bottom:0;width:min(50vw,900px);background:var(--surface);border-left:1px solid var(--border);z-index:30;display:flex;flex-direction:column}
+#pv[hidden]{display:none}
+#pv .pvhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--border)}
+#pv .pvhead strong{flex:1;min-width:120px}
+#pv .frame{flex:1;background:var(--surface2);display:flex;justify-content:center;overflow:auto}
+#pv iframe{border:0;background:#fff;width:100%;height:100%}
+#pv .pvnote{padding:6px 12px;border-bottom:1px solid var(--border)}
+@media (min-width:1100px){body.pv-open main,body.pv-open .bar{margin-right:min(50vw,900px)}}
+@media (max-width:1099px){#pv{width:100vw}}
+/* 목차 페이지 */
+.topiclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:var(--gap);list-style:none;padding:0;margin:0}
+.topiclist a.card{text-decoration:none;color:var(--text)}
+.topiclist a.card:hover{border-color:var(--accent)}
+.topiclist .n{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.info{max-width:80ch}
+.info h2{font-size:1.15rem;margin:32px 0 8px}
+@media (max-width:900px){.brand{flex:1}nav.topics{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.controls{position:static}html{scroll-padding-top:16px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.controls,#pv,.actions,header.site,#more{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="site"><div class="bar">
+  <a class="brand" href="index.html">디자인 레퍼런스 허브</a>
+  <nav class="topics" aria-label="주제" id="nav"></nav>
+  <button class="btn" id="theme" type="button" aria-pressed="false">다크 테마</button>
+</div></header>
+<main id="main">
+  <h1 id="h1"></h1>
+  <p class="intro" id="intro"></p>
+  <div id="app"></div>
+</main>
+<aside id="pv" hidden aria-label="사이트 미리보기">
+  <div class="pvhead">
+    <strong id="pvName"></strong>
+    <span role="group" aria-label="미리보기 폭">
+      <button class="btn" type="button" data-w="" aria-pressed="true">전체</button>
+      <button class="btn" type="button" data-w="768" aria-pressed="false">태블릿 768</button>
+      <button class="btn" type="button" data-w="390" aria-pressed="false">모바일 390</button>
+    </span>
+    <a class="btn" id="pvOpen" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+    <button class="btn" id="pvClose" type="button">닫기</button>
+  </div>
+  <p class="hint pvnote">화면이 비어 있거나 오류가 보이면 그 사이트가 다른 페이지 안에 표시되는 것을 막은 것입니다. "새 탭에서 열기"로 확인하세요.</p>
+  <div class="frame"><iframe id="pvFrame" title="사이트 미리보기" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>
+</aside>
+<div id="tray" hidden role="region" aria-label="조립대">
+  <strong id="trayCount"></strong>
+  <button class="btn primary" id="trayOpen" type="button">조립해서 보기</button>
+  <button class="btn" id="trayClear" type="button">비우기</button>
+</div>
+<div id="asm" hidden role="dialog" aria-modal="true" aria-labelledby="asmTitle">
+  <div class="asmhead">
+    <strong id="asmTitle">조립 미리보기</strong>
+    <span class="hint" id="asmNote" role="status"></span>
+    <span role="group" aria-label="미리보기 폭">
+      <button class="btn" type="button" data-aw="" aria-pressed="true">전체</button>
+      <button class="btn" type="button" data-aw="768" aria-pressed="false">태블릿 768</button>
+      <button class="btn" type="button" data-aw="390" aria-pressed="false">모바일 390</button>
+    </span>
+    <button class="btn" id="asmCopy" type="button">전체 코드 복사</button>
+    <button class="btn" id="asmClose" type="button">닫기</button>
+  </div>
+  <div class="asmbody">
+    <ol class="asmlist" id="asmList" aria-label="담은 모듈 — 순서 바꾸기"></ol>
+    <div class="asmstage"><iframe id="asmFrame" title="조립 미리보기" sandbox="allow-scripts"></iframe></div>
+  </div>
+</div>
+<script type="application/json" id="data">{"kind":"list","file":"accessibility.html","title":"접근성·사용성 지침","intro":"디자인 요소마다 \"이렇게 하라\"는 지침과 그 근거를 모은 목록입니다. 근거 유형이 \"논쟁 중\"인 항목은 널리 알려졌지만 근거가 약하거나 반박된 것입니다.","nav":[{"file":"references.html","title":"레퍼런스 사이트"},{"file":"app-types.html","title":"앱 유형별 레퍼런스"},{"file":"techniques.html","title":"디자인 기법"},{"file":"site-modules.html","title":"사이트에서 뽑은 모듈"},{"file":"components.html","title":"UI 요소 모듈"},{"file":"animations.html","title":"애니메이션"},{"file":"color.html","title":"색 조합 세트"},{"file":"accessibility.html","title":"접근성·사용성 지침"},{"file":"frontend-patterns.html","title":"프론트엔드 구현 패턴·최적화"},{"file":"frontend-architecture.html","title":"프레임워크별 패턴·아키텍처"},{"file":"books.html","title":"책"},{"file":"papers.html","title":"논문·연구"},{"file":"talks.html","title":"강연·강좌"}],"groups":["색·대비","색에만 의존하지 않기","글자·가독성","텍스트 확대·reflow","다국어·RTL","터치 타깃","모바일 한 손·엄지","포커스·키보드","폼","오류 예방·되돌리기","내비게이션·찾기 쉬움","헤딩·랜드마크·시맨틱","이미지 대체 텍스트·아이콘 레이블","스크린리더·ARIA","모션·깜빡임·자동 재생","다크 모드","모달·팝업·방해 요소","로딩·응답 시간","인지 부하·선택지 수","일관성·관례","읽기 패턴","신뢰·심미성","고령·저시력·운동·인지 장애 대응","법·표준 기준선"],"facets":[{"key":"kind","label":"구분"},{"key":"evidence","label":"근거 유형"}],"built":"2026-11-28","items":[{"t":"note","g":"색·대비","title":"본문 텍스트와 배경의 명도 대비를 4.5:1 이상으로 맞춰라.","lead":"WCAG 2.2 SC 1.4.3(AA)은 텍스트와 텍스트 이미지에 4.5:1 이상의 대비를 요구한다. 4.5:1은 정상 시력 기준 3:1(ISO 9241-3·ANSI-HFES-100)에 20/40 시력(약 80세 평균)의 대비 감도 손실 약 1.5배를 곱해 나온 값이다. 계산값은 반올림하지 않으므로 4.499:1은 불합격이다.","badges":[{"t":"일반 텍스트 4.5:1 (반올림 금지)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력, 고령"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 1.4.3 Contrast (Minimum)","u":"https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"색·대비","title":"큰 텍스트(18pt 이상 또는 14pt 굵게)는 최소 3:1 대비를 지켜라.","lead":"큰 글자는 획이 굵어 낮은 대비에서도 읽히므로 기준이 3:1로 완화된다. CSS로 환산하면 약 24px(보통) 또는 약 18.5~18.66px(굵게)이다. 얇거나 특이한 서체는 이 크기에서도 더 높은 대비가 필요할 수 있다.","badges":[{"t":"18pt≈24px 또는 14pt 굵게≈18.66px → 3:1","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력, 고령"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 1.4.3 Contrast (Minimum)","u":"https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"색·대비","title":"가능하면 본문에 7:1 이상의 향상된 대비를 써라.","lead":"SC 1.4.6(AAA)은 일반 텍스트 7:1, 큰 텍스트 4.5:1을 요구한다. 법적 의무 수준(AA)은 아니지만 저시력·노안 사용자가 많은 서비스(공공·의료·금융)에서는 본문만이라도 7:1을 목표로 잡으면 여유가 생긴다.","badges":[{"t":"일반 7:1, 큰 텍스트 4.5:1 (AAA)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"색·대비","title":"버튼 테두리·입력창 경계·아이콘·체크박스 상태처럼 UI를 식별하는 시각 요소는 인접 색과 3:1 이상 대비를 줘라.","lead":"SC 1.4.11 Non-text Contrast(AA)는 UI 컴포넌트와 그 상태를 식별하는 데 필요한 시각 정보, 의미 있는 그래픽에 3:1을 요구한다. 연회색 테두리만 있는 입력창, 옅은 아이콘 버튼이 흔한 위반이다. 비활성(disabled) 컴포넌트는 예외다.","badges":[{"t":"UI 컴포넌트·그래픽 3:1","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력, 모든 사용자(햇빛 아래 모바일)"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"색·대비","title":"로고·장식·비활성 요소를 제외한 모든 텍스트가 대비 기준을 넘는지 자동 검사로 걸러라 — 가장 흔한 실패다.","lead":"WebAIM Million 2026 조사에서 상위 100만 홈페이지의 83.9%에 저대비 텍스트가 있었고, 페이지당 평균 34건이었다. 저대비는 6년 넘게 1위 오류 유형이며 자동 도구로 잡을 수 있으므로 디자인 토큰 단계에서 막는 것이 효율적이다.","badges":[{"t":"홈페이지 83.9% 저대비, 평균 34건/페이지 (2026)","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력, 고령"},{"l":"출처","links":[{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"색·대비","title":"대비 기준으로 WCAG 3의 새 알고리즘(APCA 등)을 아직 법적 기준으로 쓰지 마라 — WCAG 2.x 비율을 기준으로 삼아라.","lead":"WCAG 3.0은 2026-09 기준 Working Draft로, 문서 스스로 '사용할 대비 알고리즘은 아직 정해지지 않았다'고 밝힌다. 법령·조달 기준(EN 301 549, Section 508, ADA)은 모두 WCAG 2.x를 참조하므로 실무 합격선은 4.5:1/3:1이다. 새 알고리즘은 보조 검토용으로만 쓰는 것이 안전하다.","badges":[{"t":"접근성"},{"t":"근거: 논쟁 중","k":"warn"}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"W3C, WCAG 3.0 Working Draft (2026-09-10)","u":"https://www.w3.org/TR/wcag-3.0/"},{"n":"W3C WAI, Web Accessibility Laws & Policies","u":"https://www.w3.org/WAI/policies/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"논쟁 중"}},{"t":"note","g":"색·대비","title":"다크·라이트 두 모드 모두에서 대비를 따로 검사하고, 시스템 '대비 증가' 설정을 지원하라.","lead":"Apple HIG는 17pt 이하 텍스트 4.5:1, 18pt 이상·굵은 텍스트 3:1을 권하며, 기본 대비가 부족하면 최소한 Increase Contrast 설정이 켜졌을 때 고대비 색 체계를 제공하라고 한다. 다크 모드를 지원하면 라이트·다크 두 모드 모두 확인해야 한다.","badges":[{"t":"≤17pt 4.5:1, ≥18pt·굵게 3:1","k":"info"},{"t":"접근성"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력"},{"l":"출처","links":[{"n":"Apple Human Interface Guidelines, Accessibility","u":"https://developer.apple.com/design/human-interface-guidelines/accessibility"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"플랫폼 가이드"}},{"t":"note","g":"색·대비","title":"Windows 고대비(강제 색상) 모드에서 정보가 사라지지 않게 box-shadow·배경 이미지 대신 테두리·시스템 색으로 상태를 표현하라.","lead":"forced-colors: active일 때 color·background-color·border-color 등은 사용자 팔레트로 강제되고 box-shadow·text-shadow는 none, url이 아닌 background-image도 none이 된다. 그림자로만 표현한 버튼 경계·포커스는 사라지므로 border/outline을 쓰고, 필요하면 ButtonText·CanvasText 같은 시스템 색을 써라.","badges":[{"t":"접근성"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력, 광과민성"},{"l":"출처","links":[{"n":"MDN — forced-colors","u":"https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"플랫폼 가이드"}},{"t":"note","g":"색에만 의존하지 않기","title":"색만으로 정보·상태·동작을 전달하지 말고 텍스트·아이콘·모양·패턴을 함께 써라.","lead":"SC 1.4.1(A)은 색을 유일한 시각적 수단으로 쓰지 말라고 요구한다. 남성 약 12명 중 1명(8%), 여성 200명 중 1명이 색각 이상이며 대부분 적록 계열이다. 필수 입력란을 빨간색만으로 표시하지 말고 아이콘·'(필수)' 텍스트를 함께 둔다.","badges":[{"t":"남성 8%(1/12), 여성 0.5%(1/200) 색각 이상","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"색각 이상, 고령, 흑백 화면 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 1.4.1 Use of Color","u":"https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"},{"n":"Colour Blind Awareness — Colour Blindness","u":"https://www.colourblindawareness.org/colour-blindness/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"색에만 의존하지 않기","title":"본문 속 링크는 밑줄을 기본으로 하고, 색만으로 구분한다면 주변 텍스트와 3:1 대비를 확보하라.","lead":"WCAG 기법 G183은 색만으로 구분되는 인라인 링크에 주변 텍스트 대비 3:1을 요구하며, F73은 색각 없이는 보이지 않는 링크를 실패로 규정한다. NN/g도 밑줄 친 파란 텍스트가 여전히 가장 잘 인식되는 링크 스타일이라고 본다.","badges":[{"t":"링크↔본문 3:1 (색만 쓸 때)","k":"info"},{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"색각 이상, 저시력"},{"l":"출처","links":[{"n":"W3C, Understanding SC 1.4.1 Use of Color","u":"https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"},{"n":"NN/g — Writing Hyperlinks","u":"https://www.nngroup.com/articles/writing-links/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"색에만 의존하지 않기","title":"차트·그래프는 색 외에 직접 레이블·패턴·모양을 넣고, 적록·청주황 조합만으로 계열을 구분하지 마라.","lead":"Apple HIG는 색각 이상 사용자가 빨강-초록, 파랑-주황 조합을 특히 구분하기 어렵다고 지적하고, 모양·아이콘을 함께 쓰고 차트 색을 사용자가 바꿀 수 있게 하라고 권한다. WCAG Understanding 1.4.1의 예시도 색에 숫자와 범례를 더한 그림이다.","badges":[{"t":"접근성"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"색각 이상"},{"l":"출처","links":[{"n":"Apple Human Interface Guidelines, Accessibility","u":"https://developer.apple.com/design/human-interface-guidelines/accessibility"},{"n":"W3C, Understanding SC 1.4.1 Use of Color","u":"https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"플랫폼 가이드"}},{"t":"note","g":"색에만 의존하지 않기","title":"오류 표시는 빨간색만 쓰지 말고 아이콘·테두리·오류 문구를 함께 보여라.","lead":"NN/g 오류 메시지 지침은 '오류를 색이나 애니메이션만으로 표시하지 말라'고 못박는다. GOV.UK도 위험 동작 버튼에 빨간색에만 기대지 말고 버튼 문구와 맥락으로 결과를 분명히 하라고 한다.","badges":[{"t":"둘 다"},{"t":"근거: 업계 관행","k":""}],"body":[{"l":"특히 중요한 사용자","p":"색각 이상, 모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Error-Message Guidelines","u":"https://www.nngroup.com/articles/error-message-guidelines/"},{"n":"GOV.UK Design System, Button","u":"https://design-system.service.gov.uk/components/button/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"업계 관행"}},{"t":"note","g":"글자·가독성","title":"본문 한 줄 길이를 대략 50~75자(라틴 문자 기준)로 제한하고 80자를 넘기지 마라.","lead":"Baymard는 50~75자를 권하며 100자 이상 줄에서 사용자가 피로해 긴 문단을 건너뛰는 것을 관찰했다. WCAG 1.4.8(AAA)은 80자 이하(CJK 40자 이하)로 줄일 수 있는 수단을 요구한다. 너무 짧은 줄도 시선 왕복이 잦아 리듬을 깬다. 한글은 CJK 기준을 참고하라.","badges":[{"t":"50~75자 권장, 최대 80자 (CJK 40자)","k":"info"},{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 난독증, 저시력"},{"l":"출처","links":[{"n":"Baymard Institute — Readability: The Optimal Line Length","u":"https://baymard.com/blog/line-length-readability"},{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"글자·가독성","title":"장문의 행간은 글자 크기의 1.5배 이상으로 잡아라.","lead":"USWDS는 긴 텍스트의 line-height를 최소 1.5로, 제목·짧은 텍스트는 1~1.35로 권한다. WCAG 1.4.8(AAA)도 문단 내 행간 1.5 이상을 기준으로 든다. 줄이 길수록 행간을 조금 줄일 수 있다는 점도 함께 고려한다.","badges":[{"t":"본문 line-height ≥ 1.5","k":"info"},{"t":"둘 다"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 저시력, 난독증"},{"l":"출처","links":[{"n":"U.S. Web Design System, Typography","u":"https://designsystem.digital.gov/components/typography/"},{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"플랫폼 가이드"}},{"t":"note","g":"글자·가독성","title":"본문 글자 크기는 웹에서 최소 16px(실효 크기) 이상으로 하라.","lead":"USWDS는 대부분의 텍스트에 실효 크기 16px 이상을, GOV.UK는 본문을 19px(행간 25px), 작은 본문을 16px로 쓴다. Apple HIG는 iOS 기본 17pt·최소 11pt, 얇은 서체는 더 크게 쓰라고 한다. NN/g 고령 사용자 연구에서도 작은 글씨가 반복적으로 문제였다.","badges":[{"t":"웹 본문 ≥16px (GOV.UK 19px), iOS 기본 17pt/최소 11pt","k":"info"},{"t":"둘 다"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"고령, 저시력, 모든 사용자"},{"l":"출처","links":[{"n":"U.S. Web Design System, Typography","u":"https://designsystem.digital.gov/components/typography/"},{"n":"GOV.UK Design System, Type scale","u":"https://design-system.service.gov.uk/styles/type-scale/"},{"n":"Apple Human Interface Guidelines, Accessibility","u":"https://developer.apple.com/design/human-interface-guidelines/accessibility"},{"n":"NN/g — Usability for Seniors","u":"https://www.nngroup.com/articles/usability-for-senior-citizens/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"플랫폼 가이드"}},{"t":"note","g":"글자·가독성","title":"사용자가 행간·자간·단어 간격·문단 간격을 늘려도 글이 잘리거나 겹치지 않게 텍스트 컨테이너 높이를 고정하지 마라.","lead":"SC 1.4.12(AA)는 행간 1.5배, 문단 간격 2배, 자간 0.12배, 단어 간격 0.16배로 덮어써도 콘텐츠·기능 손실이 없어야 한다고 요구한다(작성자가 이 값을 쓸 필요는 없다). 난독증·저시력 사용자가 사용자 스타일로 간격을 늘리기 때문이다. 고정 height·overflow:hidden 버튼과 카드가 흔한 실패다.","badges":[{"t":"행간 1.5×, 문단 2×, 자간 0.12×, 단어 0.16×","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"난독증, 저시력, 인지 장애"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 1.4.12 Text Spacing","u":"https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"글자·가독성","title":"본문을 양쪽 정렬하지 말고 왼쪽(RTL은 오른쪽) 정렬하라.","lead":"WCAG 1.4.8(AAA)은 양쪽 정렬을 피할 수 있는 수단을 요구한다. 양쪽 정렬은 단어 간격이 들쭉날쭉해 빈 공간이 세로로 이어지는 '강(river)'을 만들어 난독증 사용자의 줄 추적을 방해한다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"난독증, 인지 장애"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"글자·가독성","title":"'난독증 전용 서체'에 기대지 말고 일반적인 산세리프·충분한 크기·간격으로 가독성을 확보하라.","lead":"Wery & Diliberto의 단일대상 실험에서 OpenDyslexic은 Arial·Times New Roman 대비 난독증 학생의 읽기 속도·정확도를 개선하지 못했고 선호한 학생도 없었다. Rello & Baeza-Yates(2013)는 서체 종류가 난독증 독자의 읽기에 영향을 준다고 보고했으나, 특수 서체의 효과는 근거가 약하다. 크기·간격·줄 길이 조정이 더 확실한 수단이다.","badges":[{"t":"접근성"},{"t":"근거: 논쟁 중","k":"warn"}],"body":[{"l":"특히 중요한 사용자","p":"난독증"},{"l":"출처","links":[{"n":"Wery & Diliberto (2016/2017) The effect of a specialized dyslexia font, OpenDyslexic, on reading rate and accuracy. Annals of Dyslexia","u":"https://doi.org/10.1007/s11881-016-0127-1"},{"n":"Rello & Baeza-Yates (2013) Good fonts for dyslexia. ASSETS","u":"https://doi.org/10.1145/2513383.2513447"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"논쟁 중"}},{"t":"note","g":"글자·가독성","title":"본문에는 산세리프를 기본으로 하되, 사용자가 글꼴을 바꿀 수 있게 하라.","lead":"WebAIM 저시력 사용자 설문(2018, n=248)에서 본문 글꼴로 산세리프 선호가 53.5%, 세리프 12.0%였다. 같은 설문에서 42.4%가 '읽기 불편해서 읽다 그만두는 일'이 주 몇 회 이상 있다고 답했다.","badges":[{"t":"산세리프 선호 53.5% vs 세리프 12.0% (저시력, n=248)","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력"},{"l":"출처","links":[{"n":"WebAIM, Survey of Users with Low Vision #2 (2018)","u":"https://webaim.org/projects/lowvisionsurvey2/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"글자·가독성","title":"문단 간격은 최소 1em, 제목 위 여백은 아래 여백의 1.5배 이상으로 두어 구조가 보이게 하라.","lead":"USWDS는 문단 간격 최소 1em(1.5em 초과는 흐름을 끊고 0.5em 미만은 부족), 목록 항목 간격 최소 0.5em, 제목 위 공간을 아래의 1.5배 이상으로 권한다. 제목이 다음 문단에 붙어 보여야 묶음 관계가 읽힌다.","badges":[{"t":"문단 1em~1.5em, 제목 위:아래 ≥ 1.5:1","k":"info"},{"t":"사용성"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"U.S. Web Design System, Typography","u":"https://designsystem.digital.gov/components/typography/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"플랫폼 가이드"}},{"t":"note","g":"글자·가독성","title":"쉬운 단어·짧은 문장·한 문장 한 지시로 써라.","lead":"W3C COGA 지침은 흔한 단어, 단순한 시제·능동태, 이중 부정·중첩절 피하기, 지시를 하나씩 분리하기, 여백으로 훑어보기 쉽게 하기, 긴 문서의 요약 제공을 패턴으로 제시한다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지·학습 장애, 비원어민, 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Making Content Usable for People with Cognitive and Learning Disabilities (WG Note, 2021)","u":"https://www.w3.org/TR/coga-usable/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"텍스트 확대·reflow","title":"브라우저 텍스트 확대 200%에서 내용·기능이 잘리지 않게 rem/em 단위와 유연한 레이아웃을 써라.","lead":"SC 1.4.4(AA)는 보조기술 없이 텍스트를 200%까지 키워도 콘텐츠·기능 손실이 없어야 한다고 요구한다. Apple HIG도 최소 200%(watchOS 140%) 확대를 지원하라고 하며 Dynamic Type 채택을 권한다. px 고정 높이 컨테이너가 주된 실패 원인이다.","badges":[{"t":"텍스트 200% (watchOS 140%)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력, 고령"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"Apple Human Interface Guidelines, Accessibility","u":"https://developer.apple.com/design/human-interface-guidelines/accessibility"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"텍스트 확대·reflow","title":"폭 320 CSS px(= 1280px 화면 400% 확대)에서 가로·세로 이중 스크롤 없이 내용이 재배치되게 하라.","lead":"SC 1.4.10 Reflow(AA)는 세로 스크롤 콘텐츠를 320 CSS px 폭에서, 가로 스크롤 콘텐츠(세로쓰기 등)를 256 CSS px 높이에서 2차원 스크롤 없이 쓸 수 있게 요구한다. 지도·데이터 표·도표처럼 2차원 배치가 본질인 콘텐츠만 예외이고, 그 안에서도 이중 스크롤은 해당 요소 내부로 가두어야 한다.","badges":[{"t":"폭 320 CSS px / 높이 256 CSS px (400% 확대)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 1.4.10 Reflow","u":"https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"텍스트 확대·reflow","title":"확대 사용자가 실제로 많다는 전제로 설계하라 — 저시력 사용자 다수가 화면 확대를 쓴다.","lead":"WebAIM 저시력 설문(2018)에서 48.4%가 화면 확대 소프트웨어·OS 확대를 자주 쓰고, 17.9%는 400% 이상 확대한다. 확대할 때 화면 밖으로 밀려나는 툴팁·고정 헤더·가로 스크롤을 점검하라.","badges":[{"t":"확대 자주 사용 48.4%, 400% 이상 17.9%","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력"},{"l":"출처","links":[{"n":"WebAIM, Survey of Users with Low Vision #2 (2018)","u":"https://webaim.org/projects/lowvisionsurvey2/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"다국어·RTL","title":"번역으로 짧은 문구가 2~3배까지 길어질 수 있으니 버튼·탭·레이블에 고정 폭을 주지 마라.","lead":"W3C i18n이 인용한 IBM 자료에 따르면 영어 원문 10자 이하는 평균 200~300%, 11~20자는 180~200%, 70자 초과는 130%로 늘어난다. 짧은 문자열일수록 많이 늘어나므로 고정 폭 탭·아이콘 옆 레이블이 깨지기 쉽다. DB 필드 길이도 여유 있게 잡는다.","badges":[{"t":"≤10자 200~300%, 11~20자 180~200%, >70자 130%","k":"info"},{"t":"사용성"},{"t":"근거: 업계 관행","k":""}],"body":[{"l":"특히 중요한 사용자","p":"다국어 사용자"},{"l":"출처","links":[{"n":"W3C Internationalization, Text size in translation","u":"https://www.w3.org/International/articles/article-text-size"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"업계 관행"}},{"t":"note","g":"다국어·RTL","title":"RTL 언어는 html 요소에 dir=\"rtl\"을 지정하고 CSS 논리 속성(start/end, margin-inline-start)으로 레이아웃을 뒤집어라.","lead":"W3C i18n은 방향을 CSS가 아니라 마크업으로 지정하라고 하며, left/right 대신 논리 속성을 써야 방향이 바뀔 때 레이아웃이 자동으로 미러링된다고 권한다. 사용자 입력처럼 방향을 모르는 텍스트는 dir=\"auto\"와 bdi로 격리한다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"아랍어·히브리어 등 RTL 사용자"},{"l":"출처","links":[{"n":"W3C Internationalization, Structural markup and right-to-left text in HTML","u":"https://www.w3.org/International/questions/qa-html-dir"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"다국어·RTL","title":"페이지 기본 언어를 lang 속성으로 선언하고, 다른 언어 구절에도 lang을 붙여라.","lead":"SC 3.1.1(A)·3.1.2(AA)는 페이지와 구절의 언어를 프로그램으로 판별 가능하게 요구한다. 스크린리더가 올바른 발음 엔진을 고르는 근거다. WebAIM Million 2026에서 13.5%의 홈페이지가 문서 언어를 빠뜨렸다.","badges":[{"t":"lang 누락 홈페이지 13.5% (2026)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자, 다국어 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"다국어·RTL","title":"화면 방향(세로/가로)을 하나로 잠그지 마라.","lead":"SC 1.3.4 Orientation(AA)은 필수인 경우가 아니면 콘텐츠를 세로나 가로 한 방향으로 제한하지 말라고 요구한다. 휠체어에 기기를 고정한 사용자는 방향을 바꿀 수 없다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"운동 장애(기기 고정 사용자)"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"터치 타깃","title":"모든 포인터 타깃을 최소 24×24 CSS px 이상으로 하거나, 작다면 지름 24px 원이 이웃 타깃과 겹치지 않을 만큼 띄워라.","lead":"WCAG 2.2 SC 2.5.8(AA)의 기준이다. 문장 안 인라인 링크, 같은 기능의 큰 대체 컨트롤이 있는 경우, 브라우저 기본 컨트롤, 지도 핀처럼 본질적인 경우는 예외다. W3C는 24px이 최소일 뿐 간격이 충분해도 이 크기를 맞추라고 권한다.","badges":[{"t":"최소 24×24 CSS px (간격 예외: 지름 24px 원)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"손떨림·운동 장애, 고령, 모든 터치 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 2.5.8 Target Size (Minimum)","u":"https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"터치 타깃","title":"주요 버튼·자주 쓰는 컨트롤은 44×44 CSS px 이상을 목표로 하라.","lead":"SC 2.5.5(AAA)는 44×44 CSS px를 요구하고, W3C Understanding 2.5.8은 중요한 링크·컨트롤에 이 기준을 목표로 하라고 권한다. Apple HIG도 iOS 기본 컨트롤 크기를 44×44pt(최소 28×28pt)로 둔다.","badges":[{"t":"44×44 CSS px (AAA) / iOS 44×44pt","k":"info"},{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"운동 장애, 고령, 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 2.5.8 Target Size (Minimum)","u":"https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"},{"n":"Apple Human Interface Guidelines, Accessibility","u":"https://developer.apple.com/design/human-interface-guidelines/accessibility"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"터치 타깃","title":"Android 앱은 터치 타깃을 48×48dp 이상으로 하라 — 아이콘이 작아도 터치 타깃은 넓혀라.","lead":"Android 개발자 문서는 모든 인터랙티브 요소의 터치 타깃을 48dp×48dp 이상, 클수록 좋다고 권한다. Compose의 기본 Material 컴포넌트는 이를 자동으로 지키지만 커스텀 요소는 sizeIn(minWidth=48.dp, minHeight=48.dp) 등으로 직접 확보해야 한다.","badges":[{"t":"48×48dp","k":"info"},{"t":"둘 다"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 터치 사용자"},{"l":"출처","links":[{"n":"Android Developers, Make apps more accessible","u":"https://developer.android.com/guide/topics/ui/accessibility/apps"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"플랫폼 가이드"}},{"t":"note","g":"터치 타깃","title":"물리 크기로 최소 약 1cm×1cm를 확보하라 — 픽셀이 아니라 손가락 크기가 기준이다.","lead":"NN/g는 Parhi·Karlson·Bederson(2006) 연구를 근거로 1cm×1cm를 권한다. 이 연구(참가자 20명, 한 손 엄지)는 단일 타깃 9.2mm, 연속 입력 9.6mm면 충분하다고 결론냈다. NN/g는 MIT Touch Lab을 인용해 평균 손가락 끝 폭이 1.6~2cm, 엄지 접촉 면적이 약 2.5cm라고 전한다.","badges":[{"t":"≈1cm (Parhi 2006: 단일 9.2mm, 연속 9.6mm)","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 터치 사용자"},{"l":"출처","links":[{"n":"NN/g — Touch Targets on Touchscreens","u":"https://www.nngroup.com/articles/touch-target-size/"},{"n":"Parhi, Karlson & Bederson (2006) Target size study for one-handed thumb use on small touchscreen devices. MobileHCI","u":"https://doi.org/10.1145/1152215.1152260"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"터치 타깃","title":"화면 가장자리·모서리의 타깃은 중앙보다 크게 만들어라.","lead":"Hoober(2017)의 관찰에서 사람들은 화면 중앙을 선호하고 중앙 터치가 더 정확했다. 탭의 약 95%가 타깃 안에 들어오려면 중앙 타깃은 7mm로 충분하지만 모서리 타깃은 약 12mm가 필요했다.","badges":[{"t":"중앙 7mm, 모서리 약 12mm (탭 95%가 타깃 안에 들어오는 크기)","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 터치 사용자"},{"l":"출처","links":[{"n":"Hoober, S. (2017) Design for Fingers, Touch, and People, Part 1. UXmatters","u":"https://www.uxmatters.com/mt/archives/2017/03/design-for-fingers-touch-and-people-part-1.php"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"터치 타깃","title":"크기만큼 간격도 챙겨라 — 이웃 타깃 사이에 여백을 두되, 여백이 작은 크기를 보상하지는 못한다.","lead":"Apple HIG는 '컨트롤 사이 간격을 크기만큼 중요하게' 보고 베젤 있는 요소 주변 약 12pt, 베젤 없는 요소 주변 약 24pt 여백을 권한다. NN/g는 흔히 권장되는 최소 간격을 약 2mm로 들면서, 먼저 타깃이 충분히 커야 한다고 강조한다.","badges":[{"t":"iOS 베젤 有 12pt / 無 24pt, 최소 간격 ≈2mm","k":"info"},{"t":"사용성"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"운동 장애, 모든 터치 사용자"},{"l":"출처","links":[{"n":"Apple Human Interface Guidelines, Accessibility","u":"https://developer.apple.com/design/human-interface-guidelines/accessibility"},{"n":"NN/g — Touch Targets on Touchscreens","u":"https://www.nngroup.com/articles/touch-target-size/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"플랫폼 가이드"}},{"t":"note","g":"터치 타깃","title":"아이콘과 텍스트 레이블을 함께 두고 전체를 하나의 클릭 영역으로 만들어라.","lead":"Fitts의 법칙(1954)에 따르면 이동 시간은 거리에 비례하고 타깃 폭에 반비례하는 로그 함수(T = a + b·log2(2D/W))다. NN/g는 아이콘+레이블 전체를 클릭 영역으로 만들어 타깃을 키우고, 관련 컨트롤(예: 마지막 입력란 옆 제출 버튼)을 가까이 두라고 권한다.","badges":[{"t":"T = a + b·log2(2D/W)","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 운동 장애"},{"l":"출처","links":[{"n":"Fitts, P. M. (1954) The information capacity of the human motor system in controlling the amplitude of movement. J. Experimental Psychology","u":"https://doi.org/10.1037/h0055392"},{"n":"NN/g — Fitts's Law and Its Applications in UX","u":"https://www.nngroup.com/articles/fitts-law/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"터치 타깃","title":"드래그·멀티터치·경로 제스처에는 한 번의 탭·클릭으로 되는 대안을 함께 제공하라.","lead":"SC 2.5.1(A)은 다중 포인트·경로 기반 제스처를 단일 포인터로 대체할 수 있게, SC 2.5.7(AA, 2.2 신설)은 드래그 동작을 드래그 없이 단일 포인터로 할 수 있게 요구한다. 정렬 목록에 위/아래 버튼, 슬라이더에 숫자 입력 등을 둔다. GOV.UK도 범위 슬라이더에는 드래그 아닌 대안이 필요하다고 한다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"운동 장애, 스위치·헤드포인터 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"GOV.UK Design System, Question pages","u":"https://design-system.service.gov.uk/patterns/question-pages/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"터치 타깃","title":"기기를 흔들거나 기울이는 동작으로만 실행되는 기능을 만들지 말고 UI 컨트롤 대안과 끄기 옵션을 줘라.","lead":"SC 2.5.4 Motion Actuation(A)은 기기·사용자 움직임으로 작동하는 기능을 UI 컴포넌트로도 조작할 수 있고 움직임 반응을 끌 수 있게 요구한다. 기기를 고정한 사용자나 떨림이 있는 사용자의 오작동을 막는다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"운동 장애"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"모바일 한 손·엄지","title":"한 손 엄지 사용을 기본으로 가정하되, 사용자가 수시로 쥐는 법을 바꾼다는 점을 함께 고려하라.","lead":"Hoober(2013)의 1,333건 관찰(화면 터치 780명)에서 한 손 49%, 받쳐 들기(cradled) 36%, 두 손 15%였고 한 손 사용자의 67%가 오른손 엄지였다. 사용자는 '몇 초마다' 쥐는 법을 바꾸기도 한다. 왼손 사용(20~30%)도 무시하지 말라고 Hoober는 강조한다.","badges":[{"t":"한 손 49%, cradled 36%, 두 손 15% (n=1,333 관찰)","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 모바일 사용자"},{"l":"출처","links":[{"n":"Hoober, S. (2013) How Do Users Really Hold Mobile Devices? UXmatters","u":"https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"모바일 한 손·엄지","title":"삭제 같은 위험하거나 드문 기능은 손이 쉽게 닿지 않는 곳에 두고, 자주 쓰는 핵심 동작은 화면 중앙~하단 가까이 두어라.","lead":"Hoober는 위험하거나 우선순위 낮은 기능을 닿기 어려운 영역에 두라고 권한다. 다만 그는 2017년, 널리 퍼진 '엄지 영역' 도식이 부정확하다며 무시하라고 했다 — 사람들은 손가락을 옮겨 대부분의 영역에 닿고, 콘텐츠를 스크롤해 화면 중앙으로 가져온다.","badges":[{"t":"사용성"},{"t":"근거: 논쟁 중","k":"warn"}],"body":[{"l":"특히 중요한 사용자","p":"모든 모바일 사용자"},{"l":"출처","links":[{"n":"Hoober, S. (2013) How Do Users Really Hold Mobile Devices? UXmatters","u":"https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php"},{"n":"Hoober, S. (2017) Design for Fingers, Touch, and People, Part 1. UXmatters","u":"https://www.uxmatters.com/mt/archives/2017/03/design-for-fingers-touch-and-people-part-1.php"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"논쟁 중"}},{"t":"note","g":"모바일 한 손·엄지","title":"엄지·손가락이 가리는 영역을 고려해 터치 피드백과 레이블을 손가락 밖에 보이게 하라.","lead":"Hoober는 레이블이 보이는지뿐 아니라 손가락·엄지가 무엇을 가리는지 확인하고, 실제 기기 크기 목업을 예상되는 각 쥐는 법으로 들고 테스트하라고 권한다.","badges":[{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 모바일 사용자"},{"l":"출처","links":[{"n":"Hoober, S. (2013) How Do Users Really Hold Mobile Devices? UXmatters","u":"https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"포커스·키보드","title":"모든 기능을 키보드만으로 조작할 수 있게 하라.","lead":"SC 2.1.1(A)은 모든 기능을 특정 타이밍 없이 키보드 인터페이스로 조작할 수 있게 요구한다. WebAIM 운동 장애 사용자 설문(2013, n=46 — 작은 표본)에서 33.3%가 키보드를 주 입력 수단으로 썼다. Tab/Shift+Tab 이동, Enter 실행, Space 토글, 화살표로 그룹 내 이동, Esc로 닫기를 관례대로 지원한다.","badges":[{"t":"운동 장애 응답자 33.3% 키보드 주사용 (n=46)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"운동 장애, 스크린리더 사용자, 파워유저"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"WebAIM, Keyboard Accessibility","u":"https://webaim.org/techniques/keyboard/"},{"n":"WebAIM, Survey of Users with Motor Disabilities (2013)","u":"https://webaim.org/projects/motordisabilitysurvey/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"포커스·키보드","title":"포커스 표시를 outline:none으로 지우지 말고, 지운다면 더 잘 보이는 표시로 대체하라.","lead":"SC 2.4.7(AA)은 키보드 포커스 표시가 보이는 모드를 요구한다. WebAIM은 outline:0/none 사용을 피하고 다시 디자인할 때 충분한 대비로 쉽게 감지되게 하라고 권한다. :focus-visible을 쓰면 마우스로 클릭할 때는 링을 숨기고 키보드를 쓸 때만 보일 수 있다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"키보드 사용자, 저시력"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"WebAIM, Keyboard Accessibility","u":"https://webaim.org/techniques/keyboard/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"포커스·키보드","title":"포커스 링은 최소 2 CSS px 두께 둘레 면적과, 포커스 전후 3:1 이상의 대비 변화를 갖게 하라.","lead":"SC 2.4.13 Focus Appearance(AAA)의 기준이다. AAA라 의무는 아니지만 '포커스가 보인다'(2.4.7)를 구체 수치로 만들 때 실무 기준으로 쓰기 좋다. 비포커스 컴포넌트 대비 3:1(1.4.11)과 함께 적용한다.","badges":[{"t":"두께 2 CSS px 둘레, 전후 대비 3:1","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"키보드 사용자, 저시력"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"포커스·키보드","title":"고정 헤더·푸터·쿠키 배너가 포커스된 요소를 완전히 가리지 않게 scroll-padding 등으로 여유를 줘라.","lead":"WCAG 2.2 신설 SC 2.4.11(AA)은 포커스 받은 컴포넌트가 작성자 콘텐츠에 완전히 가려지지 않을 것을, 2.4.12(AAA)는 전혀 가려지지 않을 것을 요구한다. 기법 C43은 CSS scroll-padding으로 고정 레이어를 피해 스크롤하게 한다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"키보드 사용자, 저시력(확대)"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 2.4.11 Focus Not Obscured (Minimum)","u":"https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"포커스·키보드","title":"포커스 순서를 시각적 순서와 일치시키고 tabindex에 1 이상의 양수를 쓰지 마라.","lead":"SC 2.4.3(A)은 의미·조작성을 보존하는 포커스 순서를 요구한다. WebAIM은 소스 순서를 먼저 올바르게 짜고 CSS로 배치하며, tabindex는 0과 -1만 쓰고 비인터랙티브 요소를 포커스 가능하게 만들지 말라고 권한다. 스크린리더 읽기 순서도 소스 순서를 따른다.","badges":[{"t":"tabindex: 0 또는 -1만","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"키보드·스크린리더 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"WebAIM, Keyboard Accessibility","u":"https://webaim.org/techniques/keyboard/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"포커스·키보드","title":"키보드 함정을 만들지 마라 — 어떤 컴포넌트든 표준 키로 빠져나올 수 있어야 한다.","lead":"SC 2.1.2(A)는 포커스가 들어간 컴포넌트에서 키보드로 빠져나올 수 있어야 한다고 요구한다. 모달·메뉴처럼 포커스를 안에 가두는 영역도 Esc 등 표준 방식으로 나갈 수 있어야 하고, 비표준 키가 필요하면 안내해야 한다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"키보드 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"WebAIM, Keyboard Accessibility","u":"https://webaim.org/techniques/keyboard/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"포커스·키보드","title":"포커스를 받거나 값이 바뀌는 것만으로 페이지 이동·새 창·제출 같은 맥락 변화를 일으키지 마라.","lead":"SC 3.2.1(A)은 포커스만으로, 3.2.2(A)는 사전 안내 없는 입력 변경만으로 맥락이 바뀌지 않게 요구한다. 셀렉트 박스 선택 즉시 페이지가 이동하는 패턴이 대표적 위반이다. 스크린리더 설문에서도 '예기치 않게 바뀌는 화면'이 주요 문제로 꼽혔다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더·키보드 사용자, 인지 장애"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"WebAIM, Screen Reader User Survey #10 (2024)","u":"https://webaim.org/projects/screenreadersurvey10/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"포커스·키보드","title":"한 글자 단축키를 만든다면 끄거나 재지정할 수 있게 하거나, 해당 컴포넌트에 포커스가 있을 때만 동작하게 하라.","lead":"SC 2.1.4(A)는 문자·숫자·기호 한 개만으로 된 단축키에 끄기·재지정·포커스가 있을 때만 동작 중 하나를 요구한다. 음성 인식 사용자가 말한 단어가 단축키를 연쇄 실행하는 사고를 막는다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"음성 인식 사용자, 운동 장애"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"포커스·키보드","title":"반복되는 내비게이션을 건너뛸 '본문 바로가기' 링크를 제공하고 실제로 작동하는지 확인하라.","lead":"SC 2.4.1(A)은 반복 블록 우회 수단을 요구한다. WebAIM Million 2026에서 스킵 링크가 있는 홈페이지는 17.1%뿐이었고 그중 약 10%는 깨져 있었다. 키보드 사용자는 다른 집단보다 스킵 링크를 훨씬 유용하게 여긴다(운동 장애 설문). 반면 스크린리더 사용자 설문에서는 스킵 링크 부재가 문제 목록 최하위(12위)였다 — 이들은 헤딩으로 탐색하기 때문이다.","badges":[{"t":"스킵 링크 보유 17.1%, 그중 약 10% 고장 (2026)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"키보드 사용자, 운동 장애"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"},{"n":"WebAIM, Survey of Users with Motor Disabilities (2013)","u":"https://webaim.org/projects/motordisabilitysurvey/"},{"n":"WebAIM, Screen Reader User Survey #10 (2024)","u":"https://webaim.org/projects/screenreadersurvey10/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"폼","title":"모든 입력란에 보이는 레이블을 입력란 밖(위)에 두고, placeholder를 레이블 대신 쓰지 마라.","lead":"NN/g는 placeholder가 입력을 시작하면 사라져 기억 부담을 주고, 입력 확인·오류 수정을 어렵게 하며, 미리 채워진 값으로 오인되고, 연회색 저대비라 접근성 장벽이 된다고 지적한다. GOV.UK도 레이블을 위에 짧게 두고 placeholder를 힌트·예시로도 쓰지 말라고 한다. WebAIM Million 2026에서 51%의 홈페이지에 레이블 없는 입력란이 있었다.","badges":[{"t":"레이블 누락 홈페이지 51% (2026)","k":"info"},{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지 장애, 저시력, 스크린리더 사용자, 모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Placeholders in Form Fields Are Harmful","u":"https://www.nngroup.com/articles/form-design-placeholders/"},{"n":"GOV.UK Design System, Text input","u":"https://design-system.service.gov.uk/components/text-input/"},{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"},{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"폼","title":"오류는 해당 입력란 바로 옆에 텍스트로 무엇이 틀렸고 어떻게 고칠지 구체적으로 알려라.","lead":"SC 3.3.1(A)은 오류 항목을 식별하고 텍스트로 설명하라고, 3.3.3(AA)은 수정 제안을 알 수 있으면 제공하라고 요구한다. GOV.UK는 '오류가 발생했습니다' 같은 일반 문구를 피하고 빈 칸엔 지시('이름을 입력하세요'), 잘못된 값엔 설명('35자 이하')을 쓰라고 한다. 'invalid', 'oops', 'sorry' 같은 단어도 피한다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 인지 장애, 스크린리더 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"GOV.UK Design System, Error message","u":"https://design-system.service.gov.uk/components/error-message/"},{"n":"NN/g — Error-Message Guidelines","u":"https://www.nngroup.com/articles/error-message-guidelines/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"폼","title":"오류가 있으면 페이지 상단에 오류 요약을 두고 각 항목을 해당 입력란으로 연결하라.","lead":"GOV.UK Design System은 모든 오류를 페이지 상단 Error summary에 모으고, 입력란 옆 메시지와 같은 문구를 쓰라고 한다. 스크린리더용으로 '오류:' 접두어를 시각적으로 숨겨 추가한다.","badges":[{"t":"둘 다"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자, 모든 사용자"},{"l":"출처","links":[{"n":"GOV.UK Design System, Error message","u":"https://design-system.service.gov.uk/components/error-message/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"플랫폼 가이드"}},{"t":"note","g":"폼","title":"오류를 보여줄 때 사용자가 입력한 값을 지우지 마라.","lead":"GOV.UK와 NN/g 모두 오류를 표시할 때 입력값을 보존해 사용자가 보고 고칠 수 있게 하라고 한다. 다시 처음부터 입력하게 만드는 것은 고령·인지 장애 사용자에게 특히 큰 비용이다.","badges":[{"t":"둘 다"},{"t":"근거: 업계 관행","k":""}],"body":[{"l":"특히 중요한 사용자","p":"고령, 인지 장애, 모든 사용자"},{"l":"출처","links":[{"n":"GOV.UK Design System, Error message","u":"https://design-system.service.gov.uk/components/error-message/"},{"n":"NN/g — Error-Message Guidelines","u":"https://www.nngroup.com/articles/error-message-guidelines/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"업계 관행"}},{"t":"note","g":"폼","title":"인라인 검증은 입력 중이 아니라 입력란을 벗어날 때(blur) 하고, 오류가 고쳐지면 즉시 메시지를 없애라.","lead":"Baymard 테스트에서 입력을 마치기 전에 오류를 띄우는 '조기 검증'이 경험을 해쳤다('아직 다 쓰지도 않았는데 왜 틀렸다고 하나'). 검증은 입력란을 떠날 때 하되 우편번호·카드번호처럼 길이가 정해진 값은 길이가 찼을 때 하고, 오류는 키 입력 단위로 갱신해 바로 사라지게 한다. 조사 대상 사이트의 31%는 인라인 검증이 아예 없었다.","badges":[{"t":"인라인 검증 없는 사이트 31%","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Baymard Institute — Usability Testing of Inline Form Validation","u":"https://baymard.com/blog/inline-form-validation"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"폼","title":"사용자 정보 입력란에는 autocomplete 속성(name, email, tel, postal-code 등)을 지정하라.","lead":"SC 1.3.5(AA)는 사용자 정보 입력란의 목적을 프로그램으로 판별 가능하게 요구한다. 브라우저 자동완성으로 기억·타이핑 부담을 줄여 인지·운동 장애 사용자에게 특히 도움이 되며, 보조기술이 목적별 아이콘을 표시할 수도 있다. GOV.UK는 실서비스에서 이를 필수로 둔다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지·기억 장애, 운동 장애, 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 1.3.5 Identify Input Purpose","u":"https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html"},{"n":"GOV.UK Design System, Text input","u":"https://design-system.service.gov.uk/components/text-input/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"폼","title":"숫자 입력에는 type=\"number\" 대신 inputmode=\"numeric\"을 쓰고, 예상 길이에 맞춘 입력란 폭을 줘라.","lead":"GOV.UK는 정수에 inputmode=\"numeric\", 소수에 inputmode=\"decimal\"을 쓰고 type=\"number\"는 연구로 필요가 입증될 때만 쓰라고 한다. 우편번호·전화번호처럼 길이가 알려진 입력은 고정 폭으로 길이를 암시한다. 이름·이메일·참조번호에는 맞춤법 검사를 끈다.","badges":[{"t":"사용성"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"GOV.UK Design System, Text input","u":"https://design-system.service.gov.uk/components/text-input/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"플랫폼 가이드"}},{"t":"note","g":"폼","title":"전화번호·카드번호 등은 하이픈·공백·괄호를 섞어 입력해도 받아들여라.","lead":"NN/g 고령 사용자 연구는 한 가지 형식만 받는 경직된 입력이 사용자에게 불이익을 준다고 지적했다(전화·카드번호에 하이픈·괄호를 넣으면 오류). 서버에서 정규화하면 된다.","badges":[{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"고령, 모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Usability for Seniors","u":"https://www.nngroup.com/articles/usability-for-senior-citizens/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"폼","title":"입력란에 붙여넣기를 막지 마라 — 특히 비밀번호·인증코드에서.","lead":"GOV.UK는 텍스트 입력에 붙여넣기를 절대 막지 말라고 한다. WCAG 2.2 SC 3.3.8(AA) 해설은 비밀번호 관리자 차단·붙여넣기 금지·'1, 3, 5번째 글자 입력' 요구를 실패로 본다. 인증코드도 붙여넣을 수 있어야 한다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지 장애, 운동 장애, 모든 사용자"},{"l":"출처","links":[{"n":"GOV.UK Design System, Text input","u":"https://design-system.service.gov.uk/components/text-input/"},{"n":"W3C, Understanding SC 3.3.8 Accessible Authentication (Minimum)","u":"https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"폼","title":"로그인에 기억·전사·계산·퍼즐 같은 인지 기능 테스트를 요구하지 말고 패스키·이메일 링크·OAuth 같은 대안을 줘라.","lead":"SC 3.3.8(AA, 2.2 신설)은 인증 단계에서 인지 기능 테스트를 요구하지 않거나 대안·보조 수단을 주라고 한다. 이미지 속 사물 고르기 CAPTCHA는 AA에선 예외지만 AAA(3.3.9)에선 아니다. WebAIM 스크린리더 설문에서 CAPTCHA는 '큰 차이로' 가장 문제 되는 항목이었다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지·기억 장애, 스크린리더 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 3.3.8 Accessible Authentication (Minimum)","u":"https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"},{"n":"WebAIM, Screen Reader User Survey #10 (2024)","u":"https://webaim.org/projects/screenreadersurvey10/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"폼","title":"같은 과정에서 이미 입력한 정보를 다시 입력하게 하지 말고 자동으로 채우거나 선택하게 하라.","lead":"WCAG 2.2 신설 SC 3.3.7 Redundant Entry(A)의 요구다. 배송지=청구지 체크박스처럼 이전 값을 재사용하게 한다. 보안상 재입력이 필수이거나 이전 값이 더 이상 유효하지 않은 경우는 예외다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지 장애, 운동 장애, 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"폼","title":"입력란 수를 최소화하라 — 결제 폼은 대개 8개 안팎이면 충분하다.","lead":"Baymard(2024)는 평균 결제 흐름이 입력란 11.3개를 갖지만 대부분 8개면 충분하다고 본다. Baymard 조사에서 사용자의 17%가 결제 과정의 복잡함 때문에 이탈한 경험이 있었다.","badges":[{"t":"평균 11.3개 → 8개 권장, 복잡성 이탈 17%","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Baymard Institute — Checkout Optimization: Minimize Form Fields (2024)","u":"https://baymard.com/blog/checkout-flow-average-form-fields"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"폼","title":"폼은 한 열(single column)로 배치하라 — 시·도·우편번호처럼 한 덩어리인 2~3개 입력만 한 줄에 둬라.","lead":"Baymard 테스트에서 다열 폼은 필수 항목 누락·불필요 항목 입력·오독을 더 많이 일으켰고, 한 열 레이아웃이 입력과 검토 모두 쉬웠다. 2열 폼 레이아웃은 '절대 권장하지 않는다'고 하며, 벤치마크 대상의 16%가 결제에 다열 폼을 썼다.","badges":[{"t":"다열 폼 사용 사이트 16%","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 저시력(확대)"},{"l":"출처","links":[{"n":"Baymard Institute — Avoid Multi-Column Forms","u":"https://baymard.com/blog/avoid-multi-column-forms"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"폼","title":"복잡한 정부·신청형 폼은 '한 페이지에 질문 하나'로 시작하고, 질문을 페이지 제목(legend/label)으로 써라.","lead":"GOV.UK는 한 페이지 한 질문으로 사용자가 질문에 집중하게 하고, 질문을 legend/label 겸 제목으로 써서 스크린리더가 한 번만 읽게 하라고 한다. 버튼은 'Next'가 아닌 'Continue', 왼쪽 정렬, 상단 Back 링크를 두되 브라우저 뒤로 가기를 깨지 마라. 내부 업무 시스템 등 연구로 근거가 있으면 묶어도 된다.","badges":[{"t":"둘 다"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지 장애, 모바일 사용자, 모든 사용자"},{"l":"출처","links":[{"n":"GOV.UK Design System, Question pages","u":"https://design-system.service.gov.uk/patterns/question-pages/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"플랫폼 가이드"}},{"t":"note","g":"폼","title":"제출 버튼을 비활성화해 두는 패턴을 피하고, 누르면 무엇이 빠졌는지 오류로 알려라.","lead":"GOV.UK는 비활성 버튼이 대비가 낮고 일부 사용자를 혼란스럽게 하므로 연구로 이해를 돕는다는 근거가 있을 때만 쓰라고 한다. 버튼 문구는 수행 동작을 동사로('결제하기', '저장 후 계속') 쓰고 한 페이지에 기본 버튼은 하나만 둔다.","badges":[{"t":"둘 다"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력, 인지 장애, 모든 사용자"},{"l":"출처","links":[{"n":"GOV.UK Design System, Button","u":"https://design-system.service.gov.uk/components/button/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"플랫폼 가이드"}},{"t":"note","g":"폼","title":"느린 응답에서 중복 제출이 일어나지 않게 진행 상태를 보여주고 서버에서도 중복을 막아라.","lead":"GOV.UK는 느린 피드백·옛 더블클릭 습관·운동 장애로 정보가 두 번 전송될 수 있다고 보고, 연구로 자주 일어난다는 것이 확인되면 두 번째 클릭을 무시하게 하되 JS가 꺼질 수 있으니 서버 측에서도 대비하라고 한다.","badges":[{"t":"사용성"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"운동 장애, 고령, 저속 회선 사용자"},{"l":"출처","links":[{"n":"GOV.UK Design System, Button","u":"https://design-system.service.gov.uk/components/button/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"플랫폼 가이드"}},{"t":"note","g":"폼","title":"시간 제한을 두면 끄기·조정·연장(만료 20초 전 경고) 중 하나를 제공하라.","lead":"SC 2.2.1(A)은 시간 제한을 끄거나, 기본값의 10배 이상 범위로 조정하거나, 만료 전 최소 20초 경고와 간단한 연장 동작을 제공하라고 요구한다. 실시간 경매 같은 필수 제한과 20시간 초과 제한은 예외다. COGA도 처음부터 다시 하게 만드는 타임아웃을 피하라고 한다.","badges":[{"t":"만료 전 ≥20초 경고, 20시간 초과는 예외","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지 장애, 운동 장애, 스크린리더 사용자, 고령"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Making Content Usable for People with Cognitive and Learning Disabilities (WG Note, 2021)","u":"https://www.w3.org/TR/coga-usable/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"오류 예방·되돌리기","title":"법적·금전·데이터 제출은 되돌릴 수 있게 하거나, 입력 검사 또는 제출 전 확인·수정 단계를 둬라.","lead":"SC 3.3.4(AA)는 법적 약정·금융 거래·사용자 데이터 변경·시험 응답 제출에 대해 되돌리기, 입력 오류 검사 후 수정 기회, 최종 제출 전 검토·확인·수정 수단 중 하나 이상을 요구한다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지 장애, 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"오류 예방·되돌리기","title":"가능하면 확인 대화상자보다 실행 취소(Undo)를 제공하라.","lead":"NN/g는 확인 대화상자가 오류를 줄일 수는 있어도 없애지 못하므로 대화상자가 있더라도 Undo를 제공하라고 한다. Nielsen 휴리스틱 3번 '사용자 통제와 자유'도 원치 않은 동작에서 벗어날 명확한 출구(undo/redo/cancel)를 요구한다.","badges":[{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Confirmation Dialogs Can Prevent User Errors (If Not Overused)","u":"https://www.nngroup.com/articles/confirmation-dialog/"},{"n":"Nielsen, NN/g — 10 Usability Heuristics for User Interface Design","u":"https://www.nngroup.com/articles/ten-usability-heuristics/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"오류 예방·되돌리기","title":"확인 대화상자는 되돌리기 어려운 중대한 동작에만 쓰고, 버튼에 결과를 적어라('예/아니오' 대신 '파일 삭제/유지').","lead":"NN/g는 확인 대화상자가 잦으면 사용자가 습관적으로 승인해 가치를 잃는다고 경고한다. 대상과 결과를 명시하고, '예'를 기본 선택으로 두지 말며, 단어 입력 같은 강한 확인은 드물고 위험한 동작에만 쓴다.","badges":[{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Confirmation Dialogs Can Prevent User Errors (If Not Overused)","u":"https://www.nngroup.com/articles/confirmation-dialog/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"오류 예방·되돌리기","title":"오류 발생 조건 자체를 없애는 설계를 먼저 하라 — 가능한 값만 고르게 하고, 위험한 동작 전엔 확인하라.","lead":"Nielsen 휴리스틱 5번 '오류 예방'은 오류가 일어나기 쉬운 조건을 없애거나 위험 동작 전에 확인을 받으라고 한다. 9번은 오류가 나면 쉬운 말로 문제를 정확히 짚고 해결책을 제시하라고 한다. COGA도 설계로 폼 오류를 예방하고 되돌리기 쉽게 하라고 권한다.","badges":[{"t":"둘 다"},{"t":"근거: 업계 관행","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 인지 장애"},{"l":"출처","links":[{"n":"Nielsen, NN/g — 10 Usability Heuristics for User Interface Design","u":"https://www.nngroup.com/articles/ten-usability-heuristics/"},{"n":"W3C, Making Content Usable for People with Cognitive and Learning Disabilities (WG Note, 2021)","u":"https://www.w3.org/TR/coga-usable/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"업계 관행"}},{"t":"note","g":"내비게이션·찾기 쉬움","title":"데스크톱에서는 주요 내비게이션을 햄버거 메뉴에 숨기지 말고 보이게 두어라. 모바일에서도 가능한 일부를 노출하라.","lead":"NN/g 연구는 전역 내비게이션을 숨기면 데스크톱·모바일 모두 경험이 나빠지며 모바일은 영향이 작다고 보고했다. 모바일에서 눈에 띄는 버튼과 하단 아이콘을 함께 쓴 사이트는 내비게이션 사용률 89%, 작은 메뉴 아이콘에 숨긴 사이트는 44%였다.","badges":[{"t":"노출형 89% vs 숨김형 44% 사용률 (모바일)","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Hamburger Menus and Hidden Navigation Hurt UX Metrics (mobile)","u":"https://www.nngroup.com/articles/find-navigation-mobile-even-hamburger/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"내비게이션·찾기 쉬움","title":"사이트 안 페이지를 찾는 방법을 두 가지 이상(메뉴·검색·사이트맵 등) 제공하라.","lead":"SC 2.4.5 Multiple Ways(AA)는 과정의 한 단계가 아닌 페이지를 찾는 방법을 하나 이상 더 요구한다. 검색과 탐색 선호는 사람마다 다르며, WebAIM Million 2026에서 search 랜드마크가 있는 홈페이지는 18.8%였다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지 장애, 스크린리더 사용자, 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"내비게이션·찾기 쉬움","title":"'3클릭 규칙'에 맞추려고 구조를 억지로 얕게 만들지 마라 — 클릭 수보다 각 단계의 정보 향기(scent)가 중요하다.","lead":"Porter(2003)의 44명·620과제·8,000여 클릭 분석에서 클릭 수와 과제 성공·만족 사이 관계가 없었고, 3클릭 후 포기 확률이 12클릭 후보다 높지도 않았다. 불만의 원인은 클릭 수가 아니라 원하는 것을 못 찾는 데 있었다. 3클릭 규칙은 근거 없는 통념이다.","badges":[{"t":"44명, 620과제: 클릭 수↔성공·만족 무관","k":"info"},{"t":"사용성"},{"t":"근거: 논쟁 중","k":"warn"}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Porter, J. (2003) Testing the Three-Click Rule. Center Centre/UIE","u":"https://articles.centercentre.com/three_click_rule/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"논쟁 중"}},{"t":"note","g":"내비게이션·찾기 쉬움","title":"링크 텍스트는 목적지를 설명하고 핵심어를 앞에 두어라 — '여기를 클릭', '더 보기'를 피하라.","lead":"SC 2.4.4(A)는 링크 목적을 텍스트나 맥락으로 알 수 있게 요구한다. NN/g는 사용자가 링크의 첫 두 단어를 주로 본다며 핵심어를 앞에 두고, 서로 다른 목적지에는 다른 텍스트를, 파일이면 형식(PDF)을 명시하라고 한다. 스크린리더 사용자는 링크 목록만 보고 탐색하기도 한다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자, 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"NN/g — Writing Hyperlinks","u":"https://www.nngroup.com/articles/writing-links/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"내비게이션·찾기 쉬움","title":"고급·드문 기능은 점진적 공개로 2단계까지만 숨기고, 펼치는 컨트롤에는 분명한 레이블을 붙여라.","lead":"NN/g는 점진적 공개가 학습성·효율·오류율을 개선한다고 본다. 자주 쓰는 것은 모두 첫 화면에, 숨기는 경로는 눈에 띄게, 분할은 사용 빈도 데이터로 정하고, 3단계 이상은 사용자를 길 잃게 하므로 피하라고 한다.","badges":[{"t":"공개 단계 ≤ 2","k":"info"},{"t":"사용성"},{"t":"근거: 업계 관행","k":""}],"body":[{"l":"특히 중요한 사용자","p":"초보자, 인지 장애, 모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Progressive Disclosure","u":"https://www.nngroup.com/articles/progressive-disclosure/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"업계 관행"}},{"t":"note","g":"내비게이션·찾기 쉬움","title":"다단계 과정에서는 현재 위치와 진행 단계를 보여주되, 진행 표시가 실제로 도움이 되는지 테스트하라.","lead":"COGA는 다단계 과정에서 진행과 단계를 보여주라고 권한다. 반면 GOV.UK는 진행 표시 없이 먼저 테스트하라며, Carer's Allowance 팀이 12단계 표시를 없앴을 때 완료율·완료 시간에 부정적 영향이 없었던 사례를 든다. 맥락에 따라 효과가 다르다.","badges":[{"t":"사용성"},{"t":"근거: 논쟁 중","k":"warn"}],"body":[{"l":"특히 중요한 사용자","p":"인지 장애, 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Making Content Usable for People with Cognitive and Learning Disabilities (WG Note, 2021)","u":"https://www.w3.org/TR/coga-usable/"},{"n":"GOV.UK Design System, Question pages","u":"https://design-system.service.gov.uk/patterns/question-pages/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"논쟁 중"}},{"t":"note","g":"헤딩·랜드마크·시맨틱","title":"의미 있는 헤딩 계층(h1~h6)을 순서대로 쓰고 단계를 건너뛰지 마라 — 스크린리더 사용자의 1차 탐색 수단이다.","lead":"WebAIM 스크린리더 설문(2024, n=1,539)에서 긴 페이지의 정보를 찾을 때 71.6%가 먼저 헤딩으로 이동했다(찾기 기능 13.6%, 랜드마크 3.7%). W3C는 헤딩 단계 건너뛰기를 피하라고 하지만 WebAIM Million 2026에서 41.8%의 홈페이지가 단계를 건너뛰었고 18.1%는 h1이 여러 개였다.","badges":[{"t":"헤딩 우선 탐색 71.6%, 단계 건너뜀 41.8%","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자, 훑어읽는 모든 사용자"},{"l":"출처","links":[{"n":"WebAIM, Screen Reader User Survey #10 (2024)","u":"https://webaim.org/projects/screenreadersurvey10/"},{"n":"W3C WAI Tutorials, Headings","u":"https://www.w3.org/WAI/tutorials/page-structure/headings/"},{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"헤딩·랜드마크·시맨틱","title":"시각적으로 표현한 구조(목록·표·제목·그룹)를 마크업으로도 표현하라.","lead":"SC 1.3.1(A)은 표현으로 전달하는 정보·구조·관계를 프로그램으로 판별 가능하게 요구한다. 굵은 글씨로 만든 가짜 제목, div로 만든 표는 보조기술에 구조가 전달되지 않는다. SC 2.4.6(AA)은 헤딩·레이블이 주제나 목적을 설명하게 요구한다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"헤딩·랜드마크·시맨틱","title":"header·nav·main·footer 같은 랜드마크를 쓰되, 랜드마크만으로 탐색 구조를 대신하지 마라.","lead":"WebAIM 설문에서 31.8%가 랜드마크를 '가능할 때마다/자주' 쓰지만 1차 탐색 수단은 3.7%뿐이었다. WebAIM Million 2026에서 main 랜드마크가 있는 홈페이지는 46.1%였다. 랜드마크는 헤딩과 함께 쓰는 보조 구조다.","badges":[{"t":"랜드마크 자주 사용 31.8%, 1차 수단 3.7%; main 보유 46.1%","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더·키보드 사용자"},{"l":"출처","links":[{"n":"WebAIM, Screen Reader User Survey #10 (2024)","u":"https://webaim.org/projects/screenreadersurvey10/"},{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"},{"n":"WebAIM, Keyboard Accessibility","u":"https://webaim.org/techniques/keyboard/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"헤딩·랜드마크·시맨틱","title":"페이지마다 주제와 목적을 설명하는 고유한 제목(title)을 붙여라.","lead":"SC 2.4.2(A)는 페이지 제목이 주제나 목적을 설명하게 요구한다. 브라우저 탭이 여러 개일 때 페이지를 구분하는 정보이고, 스크린리더가 페이지에 들어가면 가장 먼저 읽는 정보다. COGA도 각 페이지 목적을 설명적 제목으로 분명히 하라고 한다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자, 인지 장애, 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Making Content Usable for People with Cognitive and Learning Disabilities (WG Note, 2021)","u":"https://www.w3.org/TR/coga-usable/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"이미지 대체 텍스트·아이콘 레이블","title":"의미 있는 이미지에는 맥락상 의미를 전하는 alt를, 장식 이미지에는 alt=\"\"를 줘라.","lead":"SC 1.1.1(A)은 비텍스트 콘텐츠에 같은 목적의 대체 텍스트를 요구한다. W3C alt 결정 트리는 장식·주변 텍스트 중복은 alt=\"\", 기능 이미지(링크·버튼)는 동작·목적지, 정보 이미지는 간단한 의미, 텍스트 이미지는 그 텍스트, 복잡한 도표는 페이지 내 별도 설명을 권한다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자, 이미지 로딩 실패 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C WAI, An alt Decision Tree","u":"https://www.w3.org/WAI/tutorials/images/decision-tree/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"이미지 대체 텍스트·아이콘 레이블","title":"alt에 'image', 파일명, 주변 문장 복붙을 넣지 마라 — 누락만큼 흔한 실패다.","lead":"WebAIM Million 2026에서 이미지의 16.2%가 alt가 없었고, alt가 있는 이미지의 10.8%는 'image'·파일명·주변 텍스트와 동일한 문구였다. 전체적으로 4개 중 1개 이상의 이미지가 누락·부적절·중복 alt를 가졌다. 홈페이지의 53.1%에 alt 누락이 있었다.","badges":[{"t":"alt 누락 이미지 16.2%, 부적절 10.8%, 누락 페이지 53.1%","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자"},{"l":"출처","links":[{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"이미지 대체 텍스트·아이콘 레이블","title":"아이콘 버튼·아이콘 링크에는 반드시 접근 가능한 이름(aria-label·숨김 텍스트·contentDescription)을 줘라.","lead":"WebAIM Million 2026에서 빈 링크가 홈페이지의 46.3%, 빈 버튼이 30.6%에 있었다 — 대부분 텍스트 없는 아이콘이다. Android 문서는 설명에 '버튼' 같은 역할 이름을 덧붙이지 말고('제출 버튼'이 아니라 '제출'), 목록 항목마다 고유한 설명을 주라고 한다.","badges":[{"t":"빈 링크 46.3%, 빈 버튼 30.6% (2026)","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자"},{"l":"출처","links":[{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"},{"n":"Android Developers, Make apps more accessible","u":"https://developer.android.com/guide/topics/ui/accessibility/apps"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"이미지 대체 텍스트·아이콘 레이블","title":"아이콘에는 항상 보이는 텍스트 레이블을 함께 붙여라 — 호버 툴팁으로 대신하지 마라.","lead":"NN/g는 보편적으로 인식되는 아이콘이 극소수(하트·별조차 사이트마다 의미가 다름)라며 맥락상 의미를 분명히 할 텍스트 레이블이 있어야 하고, 터치 기기에는 호버가 없으니 레이블이 항상 보여야 한다고 한다. 아이콘을 떠올리는 데 5초 넘게 걸리면 그 아이콘은 의미를 잘 전하지 못할 가능성이 크다.","badges":[{"t":"5초 규칙","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 인지 장애, 고령"},{"l":"출처","links":[{"n":"NN/g — Icon Usability","u":"https://www.nngroup.com/articles/icon-usability/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"이미지 대체 텍스트·아이콘 레이블","title":"보이는 레이블 텍스트를 접근 가능한 이름 안에 그대로(가능하면 맨 앞에) 포함시켜라.","lead":"SC 2.5.3 Label in Name(A)은 텍스트가 있는 컴포넌트의 접근 가능한 이름이 보이는 텍스트를 포함하게 요구한다. 음성 인식 사용자가 화면에 보이는 '검색'을 말했는데 aria-label이 '찾기'면 작동하지 않는다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"음성 인식 사용자, 스크린리더 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"스크린리더·ARIA","title":"ARIA보다 네이티브 HTML 요소(button, a, input, select, dialog 등)를 먼저 써라.","lead":"ARIA 사용 제1규칙은 필요한 의미·동작을 가진 네이티브 요소가 있으면 그것을 쓰라는 것이다. APG는 'No ARIA is better than Bad ARIA'라며 role을 붙이면 그 역할이 기대하는 동작을 모두 제공해야 하므로 키보드 동작까지 직접 구현해야 한다고 경고한다. WebAIM Million 2026에서 ARIA를 쓴 페이지는 평균 59.1개, 안 쓴 페이지는 42개 오류였다(복잡도 영향 가능).","badges":[{"t":"ARIA 사용 페이지 평균 오류 59.1 vs 미사용 42","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자"},{"l":"출처","links":[{"n":"W3C, Using ARIA (Rules of ARIA use)","u":"https://www.w3.org/TR/using-aria/"},{"n":"W3C WAI-ARIA APG, Read Me First (No ARIA is better than Bad ARIA)","u":"https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/"},{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"스크린리더·ARIA","title":"ARIA로 위젯 역할을 붙였다면 APG 패턴대로 키보드 조작을 모두 구현하라.","lead":"ARIA 제3규칙은 모든 인터랙티브 ARIA 컨트롤이 키보드로 사용 가능해야 한다는 것이다. WebAIM Million 2026에서 role=\"menu\"의 22%가 필요한 마크업·상호작용을 갖추지 못했다. 스크린리더 설문에서도 기대대로 동작하지 않는 메뉴·탭·대화상자가 주요 문제로 꼽혔다.","badges":[{"t":"role=menu의 22% 불완전 (2026)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더·키보드 사용자"},{"l":"출처","links":[{"n":"W3C, Using ARIA (Rules of ARIA use)","u":"https://www.w3.org/TR/using-aria/"},{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"},{"n":"WebAIM, Screen Reader User Survey #10 (2024)","u":"https://webaim.org/projects/screenreadersurvey10/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"스크린리더·ARIA","title":"포커스 가능한 요소에 aria-hidden=\"true\"나 role=\"presentation\"을 붙이지 마라.","lead":"ARIA 제4규칙이다. 포커스는 가는데 의미가 없는 요소에 사용자가 도달하게 된다. 네이티브 의미를 바꾸는 것도 꼭 필요할 때만 한다(제2규칙 — 제목을 탭으로 바꾸려면 role=tab을 붙이지 말고 감싸라).","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자"},{"l":"출처","links":[{"n":"W3C, Using ARIA (Rules of ARIA use)","u":"https://www.w3.org/TR/using-aria/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"스크린리더·ARIA","title":"커스텀 컴포넌트의 이름·역할·상태·값을 프로그램으로 노출하고 변경을 알려라.","lead":"SC 4.1.2(A)는 모든 UI 컴포넌트의 이름과 역할을 판별 가능하게, 상태·속성·값을 설정 가능하게, 변경 알림을 보조기술이 받을 수 있게 요구한다. 토글에는 aria-pressed/aria-checked, 펼침에는 aria-expanded 같은 상태를 맞춘다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더·음성 인식 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"스크린리더·ARIA","title":"'저장됨', '검색 결과 5건' 같은 상태 메시지는 포커스를 옮기지 않고 라이브 영역(role=status 등)으로 알려라.","lead":"SC 4.1.3 Status Messages(AA)는 상태 메시지를 포커스 없이 보조기술이 전달할 수 있게 요구한다. 토스트·장바구니 수량 변경·비동기 검색 결과 수가 대표 사례다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"스크린리더·ARIA","title":"모바일 스크린리더(VoiceOver·TalkBack)로도 반드시 테스트하라.","lead":"WebAIM 스크린리더 설문(2024)에서 응답자의 91.3%가 모바일 기기에서 스크린리더를 썼다. 데스크톱 주 사용 스크린리더는 JAWS 40.5%, NVDA 37.7%, VoiceOver 9.7%였다. 표본이 통제되지 않았다는 한계가 있다.","badges":[{"t":"모바일 스크린리더 사용 91.3%; JAWS 40.5%, NVDA 37.7%","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자"},{"l":"출처","links":[{"n":"WebAIM, Screen Reader User Survey #10 (2024)","u":"https://webaim.org/projects/screenreadersurvey10/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"모션·깜빡임·자동 재생","title":"어떤 1초 구간에서도 3회 넘게 깜빡이는 콘텐츠를 만들지 마라.","lead":"SC 2.3.1(A)은 1초에 3회를 넘는 섬광을 금지한다(또는 일반·적색 섬광 임계값 이하). 임계값은 10도 시야의 25%(1024×768 화면 기준 341×256px 영역) 이하 면적이다. 뇌전증 환자의 약 3%가 광과민성이며 초당 3~30회(특히 16~25회) 깜빡임이 흔한 유발 요인이다.","badges":[{"t":"≤3회/초, 섬광 면적 ≤ 341×256px(1024×768 기준)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"광과민성 뇌전증"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"Epilepsy Society (UK) — Photosensitive epilepsy","u":"https://epilepsysociety.org.uk/about-epilepsy/epileptic-seizures/seizure-triggers/photosensitive-epilepsy"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"모션·깜빡임·자동 재생","title":"자동으로 시작해 5초 넘게 움직이거나 깜빡이거나 자동 갱신되는 콘텐츠에는 일시정지·정지·숨기기를 제공하라.","lead":"SC 2.2.2(A)의 기준이다. 5초는 주의를 끌기엔 충분하고, 사용자가 방해를 참고 기다릴 수 있을 만큼 짧은 시간으로 정해졌다. 주의력 결핍, 읽기·인지 장애 사용자, 스크린리더에게 움직이는 콘텐츠는 방해가 된다.","badges":[{"t":"자동 시작 + 5초 초과 → 정지 수단","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"ADHD, 인지·학습 장애, 스크린리더 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 2.2.2 Pause, Stop, Hide","u":"https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"모션·깜빡임·자동 재생","title":"자동 회전 캐러셀을 피하고, 패널은 사용자가 요청할 때만 넘겨라.","lead":"NN/g 연구에서 자동 회전 캐러셀은 광고처럼 보여 무시되고, 5초 간격 회전은 읽기에 너무 빨랐으며, 운동 장애 사용자는 클릭 전에 내용이 사라졌다. 한 항목이 노출되는 시간은 약 20%에 불과했다. 비원어민·저문해 사용자도 다 읽지 못한다.","badges":[{"t":"한 패널 노출 비율 약 20%","k":"info"},{"t":"둘 다"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"운동 장애, 비원어민, 인지 장애, 모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Auto-Forwarding Carousels and Accordions Annoy Users","u":"https://www.nngroup.com/articles/auto-forwarding/"},{"n":"W3C, Understanding SC 2.2.2 Pause, Stop, Hide","u":"https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"연구"}},{"t":"note","g":"모션·깜빡임·자동 재생","title":"3초 넘게 자동 재생되는 소리는 만들지 말거나, 정지·볼륨 조절 수단을 페이지 앞부분에 둬라.","lead":"SC 1.4.2 Audio Control(A)은 3초 넘게 자동 재생되는 오디오에 일시정지·정지 또는 시스템과 독립된 볼륨 조절을 요구한다. 스크린리더 음성이 배경 소리에 묻히는 것을 막는다.","badges":[{"t":"자동 재생 오디오 > 3초 → 제어 수단","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"스크린리더 사용자, 난청"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 1.4.2 Audio Control","u":"https://www.w3.org/WAI/WCAG22/Understanding/audio-control.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"모션·깜빡임·자동 재생","title":"prefers-reduced-motion을 존중해 패럴랙스·확대·스크롤 연동 모션을 줄이거나 페이드로 바꿔라.","lead":"SC 2.3.3(AAA)은 상호작용으로 촉발된 모션 애니메이션을 끌 수 있게 요구한다. 전정 장애 사용자는 패럴랙스·스크롤 연동 이동으로 어지럼·메스꺼움·두통, 심하면 편두통을 겪는다. Apple HIG는 Reduce Motion이 켜져 있으면 확대·회전·주변부 모션을 줄이고 x/y/z축 전환을 페이드로 바꾸며 흐림 전환을 피하라고 한다. 'reduce'는 모션 제거가 아니라 덜 자극적인 모션으로의 대체를 뜻한다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"전정 장애, 편두통, 주의력 장애"},{"l":"출처","links":[{"n":"W3C, Understanding SC 2.3.3 Animation from Interactions","u":"https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"},{"n":"MDN — prefers-reduced-motion","u":"https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"},{"n":"Apple Human Interface Guidelines, Accessibility","u":"https://developer.apple.com/design/human-interface-guidelines/accessibility"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"모션·깜빡임·자동 재생","title":"호버·포커스로 나타나는 툴팁·팝오버는 Esc로 닫을 수 있고, 포인터를 옮겨도 유지되며, 사용자가 닫기 전까지 사라지지 않게 하라.","lead":"SC 1.4.13(AA)은 호버·포커스 콘텐츠가 dismissible(포인터 이동 없이 닫기), hoverable(그 위로 포인터 이동 가능), persistent(사용자가 닫거나 무효해질 때까지 유지)일 것을 요구한다. 확대 사용자는 툴팁을 읽으려 포인터를 옮겨야 한다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력(확대), 운동 장애"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"다크 모드","title":"일반 사용자 대상 서비스는 라이트 모드를 기본으로 하고, 다크 모드는 선택지로 제공하라.","lead":"NN/g가 정리한 연구(Piepenbrock 외 2013)에서 정상 시력의 젊은층·고령층 모두 밝은 배경의 어두운 글자(positive polarity)에서 시력 과제와 교정 과제 성적이 더 좋았고, 글자가 작을수록 차이가 커졌다. 피로 점수 차이는 없었다. NN/g는 일반 대중 대상이면 다크 모드를 기본으로 하지 말라고 권한다.","badges":[{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"정상 시력 사용자"},{"l":"출처","links":[{"n":"NN/g — Dark Mode vs. Light Mode: Which Is Better?","u":"https://www.nngroup.com/articles/dark-mode/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"다크 모드","title":"다크 모드는 반드시 제공하라 — 일부 저시력 사용자에게는 오히려 필요하다.","lead":"NN/g가 인용한 Legge 외(1985)에서 백내장 등 혼탁 매질 참가자 7명 모두 어두운 배경에서 더 잘 읽었다(CRT 시대 연구라는 한계). WebAIM 저시력 설문에서도 고대비 모드 사용자의 71.2%가 어두운 배경의 밝은 글자를 선호했다. OS의 다크 모드 API(prefers-color-scheme)를 따르는 것이 좋다.","badges":[{"t":"고대비 사용자 중 어두운 배경 선호 71.2%","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력(백내장·광과민성), 장시간 독서"},{"l":"출처","links":[{"n":"NN/g — Dark Mode vs. Light Mode: Which Is Better?","u":"https://www.nngroup.com/articles/dark-mode/"},{"n":"WebAIM, Survey of Users with Low Vision #2 (2018)","u":"https://webaim.org/projects/lowvisionsurvey2/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"다크 모드","title":"다크 테마 배경은 순수 검정 대신 짙은 회색(#121212 등)을 쓰고, 강조색은 채도를 낮추며, 고도(elevation)가 높은 표면일수록 밝게 표현하라.","lead":"Material Design 2 다크 테마는 #121212 기본 표면, 고도가 높을수록 밝은 오버레이, 채도 높은 색 대신 200 톤 강조색을 권한다. 본문 텍스트는 약 15.8:1까지 대비를 내고, 가장 높은 표면에서도 텍스트 대비 4.5:1 이상을 지켜야 한다.","badges":[{"t":"배경 #121212, 최고 고도 표면에서도 4.5:1","k":"info"},{"t":"둘 다"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 다크 모드 사용자"},{"l":"출처","links":[{"n":"Material Design 2, Dark theme","u":"https://m2.material.io/design/color/dark-theme.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"플랫폼 가이드"}},{"t":"note","g":"다크 모드","title":"작은 글씨가 많은 화면은 다크 모드에서 글자를 더 키우거나 굵게 하라.","lead":"NN/g가 인용한 Dobres 외(2017)에서 주간 시뮬레이션에서는 극성 차이가 없었지만, 야간에는 라이트 모드가 우세했고 작은 글씨는 다크 모드에서 훨씬 읽기 어려웠다. Piepenbrock 후속 연구도 글자가 작을수록 라이트 모드 이점이 커졌다.","badges":[{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Dark Mode vs. Light Mode: Which Is Better?","u":"https://www.nngroup.com/articles/dark-mode/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"다크 모드","title":"'다크 모드가 눈에 좋다/근시를 막는다'는 주장을 근거로 내세우지 마라 — 장기 효과 연구는 초기 단계다.","lead":"NN/g가 인용한 Aleman 외(2018)는 라이트 모드 1시간 독서 후 맥락막이 얇아지고(근시 관련) 다크 모드에선 두꺼워졌다고 보고했지만 참가자는 7명이었다. 가능한 장기 효과이지 확립된 결론이 아니다.","badges":[{"t":"n=7","k":"info"},{"t":"사용성"},{"t":"근거: 논쟁 중","k":"warn"}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Dark Mode vs. Light Mode: Which Is Better?","u":"https://www.nngroup.com/articles/dark-mode/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"논쟁 중"}},{"t":"note","g":"모달·팝업·방해 요소","title":"모달은 되돌릴 수 없는 오류 경고나 진행 중 과업에 꼭 필요한 정보 요청에만 쓰고, 뉴스레터·업셀·비핵심 정보에는 쓰지 마라.","lead":"NN/g는 모달이 작업을 끊고 인지 부하를 높이며 뒤 콘텐츠를 가린다고 본다. 진입 3초 만에 뜨는 모달, 뉴스레터 가입 모달(사용자의 '본능적 혐오'), 결제 중 방해 모달을 나쁜 사례로 든다. 모달이 잦으면 사용자는 모달을 무시하는 법을 배운다.","badges":[{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 인지 장애"},{"l":"출처","links":[{"n":"NN/g — Modal & Nonmodal Dialogs","u":"https://www.nngroup.com/articles/modal-nonmodal-dialog/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"모달·팝업·방해 요소","title":"모달 안에서는 Tab 포커스를 가두고, Esc로 닫히며, 닫으면 연 버튼으로 포커스를 돌려보내라.","lead":"WAI-ARIA APG 대화상자 패턴은 Tab/Shift+Tab 순환, Esc 닫기, role=\"dialog\"·aria-modal=\"true\"·aria-labelledby로 이름 부여, 보이는 닫기 버튼, 닫을 때 호출 요소로 포커스 복귀를 규정한다. 초기 포커스는 첫 포커스 요소가 기본이되, 파괴적 동작이면 가장 덜 파괴적인 버튼에, 긴 내용이면 제목(tabindex=-1)에 둔다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"키보드·스크린리더 사용자"},{"l":"출처","links":[{"n":"W3C WAI-ARIA APG, Dialog (Modal) Pattern","u":"https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"모달·팝업·방해 요소","title":"쿠키 배너·채팅 위젯·고정 바가 본문과 포커스를 가리지 않게 하라.","lead":"WCAG Understanding 2.4.11은 쿠키 배너가 포커스 요소를 완전히 가리면 실패이며, 모달로 만들어 먼저 닫게 하거나 scroll-padding으로 겹치지 않게 하라고 한다. Stanford 웹 신뢰성 지침도 팝업을 피하고 광고·홍보를 절제하라고 권한다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"키보드 사용자, 저시력(확대), 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Understanding SC 2.4.11 Focus Not Obscured (Minimum)","u":"https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"},{"n":"Stanford Persuasive Tech Lab — Stanford Guidelines for Web Credibility","u":"https://credibility.stanford.edu/guidelines/index.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"로딩·응답 시간","title":"직접 조작(클릭·탭·키 입력)의 시각 반응은 0.1초 안에 보여라.","lead":"Nielsen은 Miller(1968)와 Card 외(1991)를 근거로 0.1초를 '즉각 반응'으로 느끼는 한계로 본다. 이 안이면 결과 표시 외 특별한 피드백이 필요 없다. 웹 성능 지표 INP는 75백분위 기준 200ms 이하를 '좋음', 500ms 초과를 '나쁨'으로 본다.","badges":[{"t":"즉각 0.1초; INP ≤200ms 좋음, >500ms 나쁨 (p75)","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Nielsen, NN/g — Response Times: The 3 Important Limits","u":"https://www.nngroup.com/articles/response-times-3-important-limits/"},{"n":"Miller, R. B. (1968) Response time in man-computer conversational transactions. AFIPS Fall Joint Computer Conference","u":"https://doi.org/10.1145/1476589.1476628"},{"n":"web.dev — Interaction to Next Paint (INP)","u":"https://web.dev/articles/inp"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"로딩·응답 시간","title":"1초를 넘는 작업에는 '처리 중'임을 보여주고, 10초를 넘으면 진행률과 취소 수단을 줘라.","lead":"1초는 사고의 흐름이 끊기지 않는 한계, 10초는 주의를 붙잡아 둘 수 있는 한계다(Nielsen). 10초 이상 작업에는 퍼센트 진행 표시(가능하면 그래픽 막대)와 중단 수단이 필요하고, 2~10초는 로딩 표시 정도면 된다. 총량을 모르면 현재 처리 항목을 보여준다.","badges":[{"t":"0.1초 / 1초 / 10초","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Nielsen, NN/g — Response Times: The 3 Important Limits","u":"https://www.nngroup.com/articles/response-times-3-important-limits/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"로딩·응답 시간","title":"1초 미만 로딩에는 스피너·스켈레톤을 띄우지 말고, 2~10초 전체 페이지 로딩엔 스켈레톤을, 10초 이상엔 진행 막대와 예상 시간을 써라.","lead":"NN/g는 1초 미만에서 로딩 표시가 오히려 거슬린다고 하고, 2~10초는 모듈엔 스피너·페이지엔 스켈레톤, 10초 초과는 진행 막대와 명시적 예상 시간을 권한다. 헤더·푸터만 보이는 '프레임' 스켈레톤은 고장으로 오인될 수 있다. 업로드·변환에는 스켈레톤이 아닌 진행 막대를 쓴다.","badges":[{"t":"<1초 표시 없음, 2~10초 스켈레톤/스피너, >10초 진행 막대","k":"info"},{"t":"사용성"},{"t":"근거: 업계 관행","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Skeleton Screens 101","u":"https://www.nngroup.com/articles/skeleton-screens/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"업계 관행"}},{"t":"note","g":"로딩·응답 시간","title":"주요 콘텐츠는 2.5초 안에 그리고, 로딩 중 레이아웃이 밀리지 않게 하라(CLS 0.1 이하).","lead":"Google Web Vitals는 75백분위 기준 LCP 2.5초 이내, INP 200ms 이하, CLS 0.1 이하를 권한다. 레이아웃 밀림은 오클릭을 일으키므로 이미지·광고 자리를 미리 확보한다.","badges":[{"t":"LCP ≤2.5초, INP ≤200ms, CLS ≤0.1 (p75)","k":"info"},{"t":"사용성"},{"t":"근거: 플랫폼 가이드","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 저속 회선·저사양 기기 사용자"},{"l":"출처","links":[{"n":"web.dev — Web Vitals","u":"https://web.dev/articles/vitals"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"플랫폼 가이드"}},{"t":"note","g":"로딩·응답 시간","title":"시스템 상태를 항상 알려라 — 사용자가 한 행동의 결과를 적시에 피드백하라.","lead":"Nielsen 휴리스틱 1번 '시스템 상태의 가시성'이다. 진행 표시는 시스템이 멈추지 않았다는 안심과 기다릴 시간 정보를 준다. 비동기 결과는 스크린리더에도 상태 메시지(4.1.3)로 전달한다.","badges":[{"t":"둘 다"},{"t":"근거: 업계 관행","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Nielsen, NN/g — 10 Usability Heuristics for User Interface Design","u":"https://www.nngroup.com/articles/ten-usability-heuristics/"},{"n":"Nielsen, NN/g — Response Times: The 3 Important Limits","u":"https://www.nngroup.com/articles/response-times-3-important-limits/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"업계 관행"}},{"t":"note","g":"인지 부하·선택지 수","title":"'메뉴는 7±2개' 규칙을 쓰지 마라 — Miller(1956)는 메뉴 설계 근거가 아니다.","lead":"Miller(1956)는 절대 판단과 즉시 기억 범위를 다룬 논문으로, 스스로 7이라는 수의 반복을 '해로운 피타고라스적 우연'일 수 있다고 했다. 이후 Cowan(2001)은 단기기억 용량을 약 4청크로 재추정했다. 메뉴는 회상이 아니라 재인을 쓰므로 NN/g는 필요하면 긴 메뉴도 괜찮다고 본다.","badges":[{"t":"Miller 7±2 → Cowan 약 4청크 (메뉴 항목 수와 무관)","k":"info"},{"t":"사용성"},{"t":"근거: 논쟁 중","k":"warn"}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Miller, G. A. (1956) The Magical Number Seven, Plus or Minus Two. Psychological Review 63","u":"http://psychclassics.yorku.ca/Miller/"},{"n":"Cowan, N. (2001) The magical number 4 in short-term memory. Behavioral and Brain Sciences","u":"https://doi.org/10.1017/S0140525X01003922"},{"n":"NN/g — Short-Term Memory and Web Usability","u":"https://www.nngroup.com/articles/short-term-memory-and-web-usability/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"논쟁 중"}},{"t":"note","g":"인지 부하·선택지 수","title":"사용자가 기억에 의존하지 않게 필요한 정보·옵션을 화면에 보이게 하라(회상보다 재인).","lead":"Nielsen 휴리스틱 6번이다. NN/g는 단기기억이 약 7청크를 담고 약 20초 안에 사라진다고 설명하며, 단계를 넘나들 때 이전 정보를 다시 보여주라고 한다. COGA 목표 6도 과정이 기억에 의존하지 않게 하라고 요구한다.","badges":[{"t":"둘 다"},{"t":"근거: 업계 관행","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지·기억 장애, 고령, 모든 사용자"},{"l":"출처","links":[{"n":"Nielsen, NN/g — 10 Usability Heuristics for User Interface Design","u":"https://www.nngroup.com/articles/ten-usability-heuristics/"},{"n":"NN/g — Short-Term Memory and Web Usability","u":"https://www.nngroup.com/articles/short-term-memory-and-web-usability/"},{"n":"W3C, Making Content Usable for People with Cognitive and Learning Disabilities (WG Note, 2021)","u":"https://www.w3.org/TR/coga-usable/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"업계 관행"}},{"t":"note","g":"인지 부하·선택지 수","title":"시간이 중요한 결정에서는 선택지를 줄이고 추천안을 강조하라 — 단 목록 탐색에는 Hick의 법칙이 그대로 적용되지 않는다.","lead":"Hick(1952)·Hyman(1953)은 동등 확률 선택지에서 반응 시간이 log2(n+1)에 비례함을 보였다. 그러나 무작위 순서 목록을 하나씩 훑는 탐색은 선형으로 늘어나 이 법칙이 맞지 않고, 익숙한 언어 응답에선 증가가 거의 없었다. 선택지를 줄이되 지나친 추상화로 의미가 흐려지지 않게 한다.","badges":[{"t":"T = b·log2(n+1) (동등 확률 선택)","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Hick, W. E. (1952) On the rate of gain of information. Quarterly Journal of Experimental Psychology","u":"https://doi.org/10.1080/17470215208416600"},{"n":"Wikipedia — Hick's law","u":"https://en.wikipedia.org/wiki/Hick%27s_law"},{"n":"Laws of UX — Hick's Law","u":"https://lawsofux.com/hicks-law/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"인지 부하·선택지 수","title":"'선택지가 많으면 무조건 덜 산다(선택 과부하)'를 전제로 설계하지 마라 — 효과는 맥락에 따라 크게 다르다.","lead":"Scheibehenne 외(2010)의 메타분석(50개 실험, 63개 조건)에서 선택 과부하의 평균 효과 크기는 '사실상 0'이었고 연구 간 편차가 컸다. 선택지 수는 사용자 테스트로 정하고, 정렬·필터·추천으로 탐색 비용을 줄이는 편이 낫다.","badges":[{"t":"50개 실험 메타분석: 평균 효과 ≈ 0","k":"info"},{"t":"사용성"},{"t":"근거: 논쟁 중","k":"warn"}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Scheibehenne, Greifeneder & Todd (2010) Can There Ever Be Too Many Options? A Meta-Analytic Review of Choice Overload. J. Consumer Research","u":"https://academic.oup.com/jcr/article/37/3/409/1827427"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"논쟁 중"}},{"t":"note","g":"인지 부하·선택지 수","title":"한 번에 너무 많은 내용을 보여주지 말고, 핵심 경로를 짧게 하며 방해 요소를 줄여라.","lead":"W3C COGA 목표 5 '집중 돕기'는 방해를 제한하고, 핵심 경로를 짧게 하고, 한꺼번에 너무 많은 콘텐츠를 보여주지 말라고 한다. Nielsen 휴리스틱 8번도 관련 없는 정보는 핵심 정보와 경쟁해 가시성을 떨어뜨린다고 본다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지 장애, ADHD, 모든 사용자"},{"l":"출처","links":[{"n":"W3C, Making Content Usable for People with Cognitive and Learning Disabilities (WG Note, 2021)","u":"https://www.w3.org/TR/coga-usable/"},{"n":"Nielsen, NN/g — 10 Usability Heuristics for User Interface Design","u":"https://www.nngroup.com/articles/ten-usability-heuristics/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"일관성·관례","title":"사용자가 다른 사이트에서 익힌 관례(로고=홈, 우상단 장바구니, 밑줄 링크 등)를 따르라.","lead":"Jakob의 법칙: 사용자는 대부분의 시간을 다른 사이트에서 보내므로 그곳에서 형성된 기대에 맞는 사이트를 쉽다고 느낀다. 새 디자인은 분명한 가치가 있을 때만 쓴다. Nielsen 휴리스틱 4번도 플랫폼·업계 관례를 따르라고 한다.","badges":[{"t":"사용성"},{"t":"근거: 업계 관행","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 인지 장애"},{"l":"출처","links":[{"n":"NN/g — Jakob's Law of Internet User Experience","u":"https://www.nngroup.com/videos/jakobs-law-internet-ux/"},{"n":"Nielsen, NN/g — 10 Usability Heuristics for User Interface Design","u":"https://www.nngroup.com/articles/ten-usability-heuristics/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"업계 관행"}},{"t":"note","g":"일관성·관례","title":"반복되는 내비게이션은 페이지마다 같은 상대 순서로 두고, 같은 기능에는 같은 이름·아이콘을 써라.","lead":"SC 3.2.3 Consistent Navigation(AA)과 3.2.4 Consistent Identification(AA)의 요구다. 같은 기능을 '검색'과 '찾기'로 섞어 쓰면 스크린리더·인지 장애 사용자가 다른 기능으로 오인한다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지 장애, 스크린리더 사용자, 저시력(확대)"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"일관성·관례","title":"고객센터·연락처·FAQ·챗봇 같은 도움말은 페이지마다 같은 위치(상대 순서)에 둬라.","lead":"WCAG 2.2 신설 SC 3.2.6 Consistent Help(A)의 요구다. 도움을 제공할 의무는 없지만, 여러 페이지에 있다면 같은 순서로 둬야 과업 포기를 막는다. COGA도 사람의 도움을 쉽게 받을 수 있게 하라고 권한다.","badges":[{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지·학습 장애, 고령"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C, Understanding SC 3.2.6 Consistent Help","u":"https://www.w3.org/WAI/WCAG22/Understanding/consistent-help.html"},{"n":"W3C, Making Content Usable for People with Cognitive and Learning Disabilities (WG Note, 2021)","u":"https://www.w3.org/TR/coga-usable/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"읽기 패턴","title":"F 패턴은 '따라야 할 레이아웃'이 아니라 '서식 없이 빽빽한 글에서 나타나는 증상'이다 — 첫 두 문단과 헤딩 첫 단어에 핵심을 두어라.","lead":"NN/g(2006 발견, 이후 재확인)는 서식 없는 글에서 사용자가 위쪽 가로, 그 아래 짧은 가로, 왼쪽 세로로 훑는 F 패턴을 보이며 오른쪽·아래 내용을 놓친다고 본다. 핵심을 첫 두 문단에, 눈에 띄는 소제목을 정보가 많은 단어로 시작하고, 핵심어 굵게·목록·불필요한 글 삭제를 권한다. RTL 언어에선 좌우가 반전된다.","badges":[{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"NN/g — F-Shaped Pattern of Reading on the Web","u":"https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"읽기 패턴","title":"헤딩만 훑어도 내용이 파악되도록 설계하라(레이어 케이크 패턴).","lead":"NN/g는 F 패턴 외에 제목·소제목만 훑는 레이어 케이크, 특정 항목(링크·숫자)을 찾아 건너뛰는 스팟 패턴, 거의 다 읽는 커밋먼트 패턴(동기가 높을 때만 — 기대하지 말 것)을 관찰했다. 레이어 케이크가 가장 효과적인 훑어읽기 방식이다.","badges":[{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자, 스크린리더 사용자"},{"l":"출처","links":[{"n":"NN/g — F-Shaped Pattern of Reading on the Web","u":"https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"읽기 패턴","title":"핵심 콘텐츠와 주요 CTA는 첫 화면에 두되, 아래에 더 있다는 단서를 남겨 '가짜 바닥'을 피하라.","lead":"NN/g 2018 아이트래킹(120명, 13만여 응시점)에서 사용자는 보는 시간의 57%를 첫 화면(above the fold)에, 74%를 처음 두 화면에 썼다(2010년 첫 화면 80%). 잘린 텍스트 등으로 아래 콘텐츠를 암시한다.","badges":[{"t":"첫 화면 57%, 처음 두 화면 74% (2018)","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"NN/g — Scrolling and Attention (2018)","u":"https://www.nngroup.com/articles/scrolling-and-attention/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"신뢰·심미성","title":"시각적 완성도에 투자하라 — 사람들은 보기 좋은 UI를 더 쓰기 쉽다고 지각한다.","lead":"Kurosu & Kashimura(1995)는 ATM UI 26종을 252명에게 평가받아, 심미성 평가가 실제 사용 용이성보다 지각된 사용 용이성과 더 강하게 상관함을 보였다. Tractinsky 외(2000, 'What is beautiful is usable')도 이 효과를 다른 문화권에서 재검증한 연구로 자주 인용된다. 매력적인 디자인은 사소한 사용성 문제에 대한 관용을 높인다.","badges":[{"t":"26개 ATM UI, 252명 (1995)","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Kurosu & Kashimura (1995) Apparent usability vs. inherent usability. CHI 95 Companion","u":"https://doi.org/10.1145/223355.223680"},{"n":"Tractinsky, Katz & Ikar (2000) What is beautiful is usable. Interacting with Computers","u":"https://doi.org/10.1016/S0953-5438(00)00031-X"},{"n":"NN/g — The Aesthetic-Usability Effect","u":"https://www.nngroup.com/articles/aesthetic-usability-effect/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"신뢰·심미성","title":"심미성-사용성 효과를 사용성 문제를 덮는 데 쓰지 말고, 테스트에서 '말'보다 '행동'을 보라.","lead":"NN/g는 이 효과가 사소한 문제만 덮어주며 큰 문제는 여전히 사용자를 좌절시킨다고 경고한다. 과업에 고전하고도 색·사진만 칭찬하며 쉽다고 평가한 참가자 사례처럼, 시각적 호감이 테스트에서 사용성 문제를 가릴 수 있다. 후속 연구에서도 효과 방향·크기에 대한 논쟁이 있다.","badges":[{"t":"사용성"},{"t":"근거: 논쟁 중","k":"warn"}],"body":[{"l":"특히 중요한 사용자","p":"디자이너·연구자"},{"l":"출처","links":[{"n":"NN/g — The Aesthetic-Usability Effect","u":"https://www.nngroup.com/articles/aesthetic-usability-effect/"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"논쟁 중"}},{"t":"note","g":"신뢰·심미성","title":"첫인상은 수십~수백 ms 안에 형성된다고 보고, 첫 화면의 시각적 정돈·위계를 우선 다듬어라.","lead":"Lindgaard 외(2006)는 웹페이지를 50ms만 보여줘도 시각적 매력에 대한 판단이 형성된다고 보고했다(논문 제목: 'You have 50 milliseconds to make a good first impression!'). 시각적 매력 판단은 신뢰·사용성 지각으로 이어질 수 있다.","badges":[{"t":"50ms 노출로 시각적 매력 판단 형성","k":"info"},{"t":"사용성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Lindgaard, Fernandes, Dudek & Brown (2006) Attention web designers: You have 50 milliseconds to make a good first impression! Behaviour & Information Technology","u":"https://doi.org/10.1080/01449290500330448"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"연구"}},{"t":"note","g":"신뢰·심미성","title":"신뢰를 위해 실제 조직·연락처·갱신일을 보여주고, 오타·깨진 링크·과도한 광고와 팝업을 없애라.","lead":"Stanford 웹 신뢰성 지침은 정확성 검증 가능(출처), 실재 조직 표시, 전문성, 실제 사람, 쉬운 연락, 목적에 맞는 전문적 디자인, 유용성, 최신성, 절제된 홍보(팝업 피하기), 오류 없음의 10가지를 제시한다.","badges":[{"t":"사용성"},{"t":"근거: 업계 관행","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"Stanford Persuasive Tech Lab — Stanford Guidelines for Web Credibility","u":"https://credibility.stanford.edu/guidelines/index.html"}]}],"more":"대상 사용자와 출처","f":{"kind":"사용성","evidence":"업계 관행"}},{"t":"note","g":"고령·저시력·운동·인지 장애 대응","title":"접근성 개선은 고령 사용자 대응과 거의 겹친다는 전제로 WCAG AA를 고령층 설계의 기준선으로 삼아라.","lead":"W3C는 노화에 따른 대비 감도 저하·색 지각 변화(시각), 미세 운동 저하(작은 타깃 어려움), 고음 청취 저하, 단기기억·집중력 저하가 장애인의 요구와 겹친다고 정리한다. NN/g는 25~60세 사이에 웹 사용 능력이 연 0.8%씩 떨어진다고 보고했다.","badges":[{"t":"웹 사용 능력 연 0.8% 감소 (25~60세)","k":"info"},{"t":"둘 다"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"고령"},{"l":"출처","links":[{"n":"W3C WAI, Older Users and Web Accessibility","u":"https://www.w3.org/WAI/older-users/"},{"n":"NN/g — Usability for Seniors","u":"https://www.nngroup.com/articles/usability-for-senior-citizens/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"표준"}},{"t":"note","g":"고령·저시력·운동·인지 장애 대응","title":"고령 사용자에게는 큰 글씨·큰 타깃·높은 대비·눈에 띄는 오류 메시지를 함께 제공하라.","lead":"NN/g 고령 사용자 연구에서 작은 글씨, 너무 작은 버튼·드롭다운·링크, 작고 옅은 모바일 텍스트, 잘 보이지 않거나 모호한 오류 메시지가 반복적으로 문제였고, 고령 사용자는 젊은 사용자보다 실수가 많았다. 별도 보고서는 65세 이상을 위한 87개 지침을 담고 있다.","badges":[{"t":"둘 다"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"고령"},{"l":"출처","links":[{"n":"NN/g — Usability for Seniors","u":"https://www.nngroup.com/articles/usability-for-senior-citizens/"}]}],"more":"대상 사용자와 출처","f":{"kind":"둘 다","evidence":"연구"}},{"t":"note","g":"고령·저시력·운동·인지 장애 대응","title":"전 세계 인구의 약 16%(13억 명)가 심각한 장애를 겪는다는 규모를 전제로 접근성을 '소수 기능'이 아닌 기본 품질로 다뤄라.","lead":"WHO(2023)는 약 13억 명, 세계 인구의 16%가 심각한 장애를 경험한다고 추정한다. 여기에 일시적·상황적 제약(부상, 햇빛, 한 손 사용)까지 더하면 대상은 더 넓어진다.","badges":[{"t":"13억 명, 16% (WHO 2023)","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"WHO Fact sheet — Disability (2023)","u":"https://www.who.int/news-room/fact-sheets/detail/disability-and-health"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"고령·저시력·운동·인지 장애 대응","title":"음성 인식·스위치 등 다양한 입력 장치 사용자를 위해 레이블을 정확히 연결하고(label for) 클릭 영역을 레이블까지 넓혀라.","lead":"WebAIM 운동 장애 설문(n=46, 소표본)에서 13.3%가 음성 인식을 주 입력으로, 30.4%가 자주 사용했고, 60.9%가 레이블이 올바르게 연결된 폼 컨트롤이 폼을 쉽게 만든다고 답했다. 레이블 클릭으로 입력란이 포커스되는 것을 모르는 응답자도 30.4%였다.","badges":[{"t":"음성 인식 주사용 13.3%, 레이블 도움 60.9% (n=46)","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"운동 장애, 음성 인식 사용자"},{"l":"출처","links":[{"n":"WebAIM, Survey of Users with Motor Disabilities (2013)","u":"https://webaim.org/projects/motordisabilitysurvey/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"고령·저시력·운동·인지 장애 대응","title":"인지 장애 사용자를 위해 익숙한 용어·아이콘·레이아웃을 쓰고, 개인화(모션 제어·단순화 모드)를 허용하라.","lead":"W3C COGA는 8가지 설계 목표(무엇이고 어떻게 쓰는지 이해, 찾기, 명확한 콘텐츠, 실수 예방·수정, 집중, 기억 비의존, 도움, 적응·개인화)를 제시한다. WCAG 적합성 요건은 아니지만 WCAG만으로는 충분히 다루지 못하는 요구를 보완한다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"인지·학습 장애"},{"l":"출처","links":[{"n":"W3C, Making Content Usable for People with Cognitive and Learning Disabilities (WG Note, 2021)","u":"https://www.w3.org/TR/coga-usable/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"고령·저시력·운동·인지 장애 대응","title":"저시력 사용자가 빛 번짐·대비 민감성을 많이 겪는다는 점을 고려해 사용자 지정 색·고대비 설정이 깨지지 않게 하라.","lead":"WebAIM 저시력 설문(2018)에서 61.3%가 빛·눈부심 민감성, 46.8%가 대비 민감성을 보고했고, 51.4%가 고대비 모드를 쓴다고 답했다. 18.5%는 사용자 스타일로 글자·배경색을 바꾼다. 하드코딩된 배경 이미지 위 텍스트, 그림자 의존 UI가 이런 설정에서 깨진다.","badges":[{"t":"눈부심 민감 61.3%, 대비 민감 46.8%, 고대비 사용 51.4%","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"저시력, 광과민성"},{"l":"출처","links":[{"n":"WebAIM, Survey of Users with Low Vision #2 (2018)","u":"https://webaim.org/projects/lowvisionsurvey2/"},{"n":"MDN — forced-colors","u":"https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}},{"t":"note","g":"법·표준 기준선","title":"EU 시장 제품·서비스는 EAA(2025-06-28 이후 제공분)를 전제로 WCAG 2.x AA 수준을 갖춰라.","lead":"EU 접근성법(Directive 2019/882)은 2025년 6월 28일 이후 시장에 출시되는 제품과 소비자에게 제공되는 서비스에 적용되며, 전자상거래·은행·전자책·여객 운송 서비스 등을 포함한다. 서비스를 제공하는 소기업(10인 미만, 연매출 또는 대차대조표 200만 유로 이하)은 면제된다. W3C 정책 목록은 공공부문 웹 접근성 지침(2016/2102)이 EN 301 549를 통해 WCAG 2.1 AA를 그대로 포함한다고 정리한다.","badges":[{"t":"2025-06-28 적용, 소기업 면제(<10인·≤200만 유로)","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"EU 시장 대상 서비스"},{"l":"출처","links":[{"n":"Directive (EU) 2019/882 (European Accessibility Act), EUR-Lex","u":"https://eur-lex.europa.eu/eli/dir/2019/882/oj"},{"n":"European Commission, European Accessibility Act","u":"https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/union-equality-strategy-rights-persons-disabilities-2021-2030/european-accessibility-act_en"},{"n":"W3C WAI Policies, European Union","u":"https://www.w3.org/WAI/policies/european-union/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"법·표준 기준선","title":"미국 공공기관·연방 조달 대상은 각 규정이 참조하는 WCAG 버전(ADA Title II: 2.1 AA, Section 508: 2.0 AA)을 확인하라.","lead":"미 법무부 ADA Title II 규칙은 주·지방정부의 웹 콘텐츠와 모바일 앱 기술 기준으로 WCAG 2.1 AA를 정했고, 2026년 4월 잠정 최종 규칙으로 준수 기한이 인구 5만 이상 2027-04-26, 미만·특별구 2028-04-26으로 조정되었다. 개정 Section 508은 WCAG 2.0 AA를 웹·비웹 전자 콘텐츠에 적용한다. 새 프로젝트는 상위 호환인 WCAG 2.2 AA를 목표로 하면 둘 다 충족한다.","badges":[{"t":"ADA II: WCAG 2.1 AA (2027-04-26/2028-04-26), 508: WCAG 2.0 AA","k":"info"},{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"미국 공공·조달 대상 서비스"},{"l":"출처","links":[{"n":"U.S. DOJ, Fact Sheet: ADA Title II Web and Mobile App Accessibility Rule","u":"https://www.ada.gov/resources/2024-03-08-web-rule/"},{"n":"Section508.gov, Applicability & Conformance Requirements","u":"https://www.section508.gov/develop/applicability-conformance/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"법·표준 기준선","title":"한국·일본 서비스도 WCAG 2.x 파생 국가 표준(KWCAG, JIS X 8341-3)을 기준선으로 삼아라.","lead":"W3C 정책 목록에 따르면 한국은 장애인차별금지법(2008) 아래 WCAG 2.0 파생인 한국형 웹 콘텐츠 접근성 지침(W3C 페이지 기준 KWCAG 2.1)을, 일본은 WAIC가 작성한 JIS X 8341-3:2016(자율 준수, 공공부문은 운용 가이드라인으로 권고)을 쓴다. 최신 개정판 번호와 검사항목 수는 각국 공식 자료로 따로 확인하라.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"한국·일본 사용자 대상 서비스"},{"l":"출처","links":[{"n":"W3C WAI Policies, Republic of Korea","u":"https://www.w3.org/WAI/policies/republic-of-korea/"},{"n":"W3C WAI Policies, Japan","u":"https://www.w3.org/WAI/policies/japan/"},{"n":"W3C WAI, Web Accessibility Laws & Policies","u":"https://www.w3.org/WAI/policies/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"법·표준 기준선","title":"신규 설계는 WCAG 2.2 AA를 기준으로 하고, 2.2에서 추가된 기준(2.4.11, 2.5.7, 2.5.8, 3.2.6, 3.3.7, 3.3.8)을 체크리스트에 넣어라.","lead":"WCAG 2.2는 W3C 권고안으로 포커스 가림 방지, 드래그 대안, 타깃 최소 크기 24px, 일관된 도움말, 중복 입력 방지, 접근 가능한 인증 등을 AA 이하 수준에 새로 넣었다. 2.x는 하위 호환이라 2.2 AA를 지키면 2.0/2.1 AA 기반 법령도 대부분 충족된다.","badges":[{"t":"접근성"},{"t":"근거: 표준","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"W3C, Web Content Accessibility Guidelines (WCAG) 2.2 (W3C 권고안, 2024-12-12판)","u":"https://www.w3.org/TR/WCAG22/"},{"n":"W3C WAI, Web Accessibility Laws & Policies","u":"https://www.w3.org/WAI/policies/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"표준"}},{"t":"note","g":"법·표준 기준선","title":"자동 검사 통과를 접근성 완료로 보지 말고 키보드·스크린리더 수동 테스트를 병행하라.","lead":"WebAIM Million 2026은 홈페이지의 95.9%에서 자동 감지 가능한 WCAG 실패를 찾았고(평균 56.1건), 이는 자동 도구가 잡을 수 있는 것만 센 하한값이다. WebAIM은 모든 상호작용을 키보드만으로, 모바일에서도 테스트하라고 권한다.","badges":[{"t":"자동 감지 실패 95.9%, 평균 56.1건/페이지 (2026)","k":"info"},{"t":"접근성"},{"t":"근거: 연구","k":""}],"body":[{"l":"특히 중요한 사용자","p":"모든 사용자"},{"l":"출처","links":[{"n":"WebAIM, The WebAIM Million (2026)","u":"https://webaim.org/projects/million/"},{"n":"WebAIM, Keyboard Accessibility","u":"https://webaim.org/techniques/keyboard/"}]}],"more":"대상 사용자와 출처","f":{"kind":"접근성","evidence":"연구"}}]}</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = (id) => document.getElementById(id);
+
+// 수집 텍스트는 모두 textContent로 넣는다(HTML로 해석하지 않는다).
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const k in attrs || {}) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+  return el;
+}
+const ext = (url, text) => h("a", { href: url, target: "_blank", rel: "noopener noreferrer", text });
+const safeUrl = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
+
+// ---------- 공통 머리 ----------
+$("h1").textContent = D.title;
+$("intro").textContent = D.intro;
+for (const t of D.nav) {
+  $("nav").append(h("a", { href: t.file, text: t.title, "aria-current": t.file === D.file ? "page" : null }));
+}
+(function theme() {
+  const root = document.documentElement, btn = $("theme");
+  const sysDark = () => matchMedia("(prefers-color-scheme: dark)").matches;
+  let saved = null;
+  try { saved = localStorage.getItem("drh-theme"); } catch (e) { /* file:// 에서 저장이 막힌 브라우저 */ }
+  if (saved) root.dataset.theme = saved;
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : sysDark());
+  const sync = () => btn.setAttribute("aria-pressed", String(isDark()));
+  sync();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
+    try { localStorage.setItem("drh-theme", root.dataset.theme); } catch (e) { /* 저장 못 해도 화면은 바뀐다 */ }
+    sync();
+  });
+})();
+
+// ---------- 미리보기 ----------
+const PV = { el: $("pv"), frame: $("pvFrame"), from: null };
+function openPreview(item, trigger) {
+  PV.from = trigger;
+  $("pvName").textContent = item.name;
+  $("pvOpen").href = item.url;
+  PV.frame.src = item.url;
+  PV.el.hidden = false;
+  document.body.classList.add("pv-open");
+  $("pvClose").focus();
+}
+function closePreview() {
+  PV.el.hidden = true;
+  PV.frame.src = "about:blank";
+  document.body.classList.remove("pv-open");
+  if (PV.from && document.contains(PV.from)) PV.from.focus();
+}
+$("pvClose").addEventListener("click", closePreview);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !PV.el.hidden) closePreview(); });
+for (const b of PV.el.querySelectorAll("[data-w]")) {
+  b.addEventListener("click", () => {
+    for (const o of PV.el.querySelectorAll("[data-w]")) o.setAttribute("aria-pressed", String(o === b));
+    PV.frame.style.maxWidth = b.dataset.w ? b.dataset.w + "px" : "";
+  });
+}
+
+// ---------- 카드 ----------
+function badges(list) {
+  if (!list || !list.length) return null;
+  return h("ul", { class: "meta" }, list.map((b) => h("li", { class: "badge " + (b.k || ""), text: b.t })));
+}
+function refCard(it) {
+  const title = it.frame
+    ? h("button", { class: "btn", type: "button", text: "미리보기", onclick: (e) => openPreview(it, e.currentTarget) })
+    : null;
+  const bs = [];
+  if (it.sub) bs.push({ t: it.sub });
+  if (it.region && it.region !== "global") bs.push({ t: it.region.toUpperCase() });
+  if (it.platform === "mobile") bs.push({ t: "모바일" });
+  if (it.pricing === "paid") bs.push({ t: "유료", k: "warn" });
+  if (it.pricing === "freemium") bs.push({ t: "일부 유료" });
+  return h("article", { class: "card" },
+    h("h3", {}, ext(it.url, it.name)),
+    badges(bs),
+    h("p", { class: "lead", text: it.desc }),
+    it.tags && it.tags.length ? h("p", { class: "tags", text: it.tags.map((t) => "#" + t).join(" ") }) : null,
+    h("div", { class: "actions" }, title, ext(it.url, "새 탭에서 열기 ↗"),
+      it.sm ? h("a", { href: "site-modules.html?q=" + encodeURIComponent(it.sm.q), text: "이 사이트에서 뽑은 모듈 " + it.sm.n + "개" }) : null),
+    it.frame ? null : h("p", { class: "hint", text: it.st === "ok" ? "이 사이트는 다른 페이지 안에 표시되는 것을 막아 새 탭으로만 열립니다." : "자동 검사에서 응답을 확인하지 못했습니다(봇 차단일 수 있음). 새 탭으로 여세요." })
+  );
+}
+function block(b) {
+  const el = h("div", { class: "blk" }, h("h4", { text: b.l }));
+  if (b.p) el.append(h("p", { text: b.p }));
+  if (b.ul) el.append(h("ul", {}, b.ul.map((x) => h("li", { text: x }))));
+  if (b.links) el.append(h("ul", {}, b.links.map((x) => h("li", {}, safeUrl(x.u) ? ext(x.u, x.n || x.u) : (x.n || "")))));
+  return el;
+}
+function noteCard(it) {
+  const hasBody = it.body && it.body.length;
+  return h("article", { class: "card" },
+    h("h3", {}, safeUrl(it.url) ? ext(it.url, it.title) : it.title),
+    it.sub ? h("p", { class: "sub", text: it.sub }) : null,
+    badges(it.badges),
+    it.lead ? h("p", { class: "lead", text: it.lead }) : null,
+    hasBody ? h("details", { class: "more" }, h("summary", { text: it.more || "자세히 보기" }), it.body.map(block)) : null
+  );
+}
+function lum(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return null;
+  const n = parseInt(m[1], 16);
+  const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(n >> 16) + 0.7152 * f((n >> 8) & 255) + 0.0722 * f(n & 255);
+}
+function swatch(name, hex) {
+  const L = lum(hex);
+  const el = h("div", { class: "sw" }, h("b", { text: name }), h("span", { text: hex }));
+  el.style.background = hex;
+  el.style.color = L != null && L > 0.4 ? "#111" : "#fff";
+  return el;
+}
+const ROLE_KO = { bg: "배경", surface: "표면", border: "테두리", text: "본문", textMuted: "보조 글자", primary: "주요 색", onPrimary: "주요 색 위 글자", accent: "강조", success: "성공", warning: "경고", danger: "오류", info: "정보" };
+function grade(r) { return r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "큰 글자·UI만" : "미달"; }
+function palCard(it) {
+  const r = it.roles || {};
+  const roleSw = Object.keys(ROLE_KO).filter((k) => r[k]).map((k) => swatch(ROLE_KO[k], r[k]));
+  let mini = null, copy = null, ct = null;
+  if (r.bg && r.text) {
+    mini = h("div", { class: "mini", "aria-label": "적용 예시" },
+      h("div", { class: "t", text: "적용 예시 — 카드와 버튼" }),
+      h("div", { class: "panel" },
+        h("div", { text: "본문 글자는 이 색으로 보입니다." }),
+        h("div", { class: "m", text: "보조 글자는 설명·날짜에 씁니다." }),
+        h("div", { class: "row" },
+          r.primary ? h("span", { class: "pb", text: "주요 동작" }) : null,
+          r.accent ? h("span", { class: "lk", text: "링크·강조" }) : null),
+        h("div", { class: "row" }, ["success", "warning", "danger", "info"].filter((k) => r[k]).map((k) => {
+          const p = h("span", { class: "pill", text: ROLE_KO[k] }); p.style.color = r[k]; return p;
+        }))));
+    const map = { "--p-bg": r.bg, "--p-surface": r.surface || r.bg, "--p-border": r.border || r.textMuted || r.text, "--p-text": r.text, "--p-muted": r.textMuted || r.text, "--p-primary": r.primary || r.text, "--p-on": r.onPrimary || r.bg, "--p-accent": r.accent || r.primary || r.text };
+    for (const k in map) mini.style.setProperty(k, map[k]);
+    const css = ":root {\n" + Object.keys(ROLE_KO).filter((k) => r[k]).map((k) => "  --color-" + k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase()) + ": " + r[k] + ";").join("\n") + "\n}";
+    copy = h("button", { class: "btn", type: "button", text: "CSS 변수 복사", onclick: (e) => {
+      const b = e.currentTarget;
+      const done = (ok) => { b.textContent = ok ? "복사했습니다" : "복사 실패 — 아래 값을 직접 복사하세요"; setTimeout(() => { b.textContent = "CSS 변수 복사"; }, 2500); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(css).then(() => done(true), () => done(false));
+      else done(false);
+    } });
+  }
+  if (it.contrast && it.contrast.length) {
+    ct = h("table", { class: "ct" },
+      h("caption", { class: "hint", text: "명도 대비(WCAG 2.x 식으로 계산)" }),
+      h("tbody", {}, it.contrast.map((c) => h("tr", {}, h("th", { scope: "row", text: c.pair }), h("td", { class: "n", text: c.ratio.toFixed(2) + ":1" }), h("td", { text: grade(c.ratio) })))));
+  }
+  const body = [];
+  if (it.fits) body.push({ l: "어울리는 상황", p: it.fits });
+  if (it.caution) body.push({ l: "주의", p: it.caution });
+  if (it.basis) body.push({ l: "색 관계 판정 근거", p: it.basis });
+  return h("article", { class: "card" },
+    h("h3", { text: it.name }),
+    badges(it.badges),
+    it.impression ? h("p", { class: "lead", text: it.impression }) : null,
+    roleSw.length ? h("div", { class: "swatches" }, roleSw) : null,
+    mini, ct,
+    body.map(block),
+    it.extra && it.extra.length ? h("details", { class: "more" }, h("summary", { text: "원천 팔레트의 나머지 색 " + it.extra.length + "개" }), h("div", { class: "swatches" }, it.extra.map((x) => swatch(x.name, x.hex)))) : null,
+    h("div", { class: "actions" }, copy, safeUrl(it.url) ? ext(it.url, "출처: " + it.source + " ↗") : null)
+  );
+}
+
+// ---------- 요소 모듈·애니메이션 ----------
+// 모듈 코드는 페이지 본문에 넣지 않는다. 같은 출처 권한이 없는 sandbox iframe 안에서만 실행하고, CSP로 외부 요청을 막는다.
+const MOD = { override: "", theme: "light", tray: [], frames: new Map(), byId: new Map() };
+const SLOT_KO = { top: "상단", side: "옆", main: "본문", bottom: "하단", overlay: "오버레이", inline: "부품" };
+const END_SCRIPT = "<" + "/script>";
+const esc = (code, tag) => String(code || "").replace(new RegExp("<\\/" + tag, "gi"), "<\\/" + tag);
+function copyText(text, btn, label) {
+  const done = (ok) => { btn.textContent = ok ? "복사했습니다" : "복사하지 못했습니다"; setTimeout(() => { btn.textContent = label; }, 2200); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done(true), () => done(false));
+  else done(false);
+}
+function wrapSingle(m) {
+  if (m.slot === "inline") return '<div style="padding:8px">' + m.html + "</div>";
+  if (m.slot === "side") return '<div style="display:flex;min-height:420px"><div style="flex:none;width:min(280px,80vw)">' + m.html + '</div><div style="flex:1;background:var(--color-surface)"></div></div>';
+  return m.html;
+}
+function composeBody(mods) {
+  const pick = (s) => mods.filter((m) => m.slot === s).map((m) => m.html).join("\n");
+  const main = mods.filter((m) => !["top", "side", "bottom"].includes(m.slot))
+    .map((m) => (m.slot === "inline" ? '<div style="padding:var(--space-2)">' + m.html + "</div>" : m.html)).join("\n");
+  const side = pick("side");
+  return '<div style="min-height:100vh;display:flex;flex-direction:column">' + pick("top") +
+    '<div style="flex:1;display:flex;min-height:0">' + (side ? '<div style="flex:none;width:min(280px,40vw)">' + side + "</div>" : "") +
+    '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--space-5)">' + main + "</div></div>" + pick("bottom") + "</div>";
+}
+function frameDoc(mods, body, opts) {
+  const csp = opts.standalone ? "" : '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; img-src data:; font-src data:">';
+  const reporter = opts.report ? "<script>(function(){var s=function(){parent.postMessage({drh:1,h:Math.ceil(Math.max(document.body.offsetHeight,document.body.scrollHeight>innerHeight+2?document.body.scrollHeight:0))},'*')};addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);s();})();" + END_SCRIPT : "";
+  const st = MOD.useSite && D.themes && mods[0] ? D.themes[mods[0].th] : null;
+  return '<!doctype html>\n<html lang="ko" data-theme="' + (st ? st.mode : MOD.theme) + '">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' + csp +
+    "<style>\n" + esc(D.tokens, "style") + "\n</style>\n" + (st ? "<style>\n/* 원본 사이트 테마 */\n" + st.css + "\n</style>\n" : "") + (MOD.override ? "<style>\n" + MOD.override + "\n</style>\n" : "") +
+    "<style>\n" + mods.map((m) => "/* " + m.id + " */\n" + esc(m.css, "style")).join("\n\n") + "\n</style>\n</head>\n<body>\n" + body + "\n" + reporter +
+    mods.filter((m) => m.js).map((m) => "<script>\n" + esc(m.js, "script") + "\n" + END_SCRIPT).join("\n") + "\n</body>\n</html>";
+}
+// 사이트 모듈의 코드(html·css·js·rt)는 data/site-modules/<유형 키>.js 에 따로 있다(build.py가 만든다).
+// 사이트 설명 본문(ginfo body)도 같은 파일에 있다.
+// file:// 에서는 fetch가 막혀 script로 읽는다. 파일은 window.__hubChunk(키, {m: {모듈 id: 코드}, gb: {사이트: 본문}}) 를 한 번 부른다.
+const CHUNK = { got: new Map(), wait: new Map() };
+window.__hubChunk = (key, data) => { CHUNK.got.set(key, data); };
+const CHUNK_FAIL = "모듈 코드를 읽지 못했습니다. 이 페이지 옆에 data 폴더가 함께 있어야 합니다.";
+function loadChunk(key) {
+  if (CHUNK.wait.has(key)) return CHUNK.wait.get(key);
+  const s = document.createElement("script");
+  const p = new Promise((ok, fail) => {
+    if (!/^[a-z0-9-]+$/.test(key)) { fail(new Error("chunk key")); return; }
+    s.src = D.chunkDir + key + ".js";
+    s.onload = () => {
+      const data = CHUNK.got.get(key);
+      if (!data || !data.m) { fail(new Error("chunk empty")); return; }
+      for (const id in data.m) { const m = MOD.all.get(id); if (m) Object.assign(m, data.m[id]); }
+      for (const m of MOD.all.values()) if (m.ck === key) m._full = true;
+      ok();
+    };
+    s.onerror = () => fail(new Error("chunk load"));
+    document.head.append(s);
+  });
+  CHUNK.wait.set(key, p);
+  p.catch(() => { CHUNK.wait.delete(key); s.remove(); });  // 실패하면 다음 요청 때 다시 읽는다
+  return p;
+}
+// 코드가 다 읽힌 모듈은 바로, 아니면 유형 파일을 읽은 뒤 이어간다(같은 파일은 한 번만 요청).
+function needCode(mods) {
+  const keys = [...new Set(mods.filter((m) => m.ck && !m._full).map((m) => m.ck))];
+  return keys.length ? Promise.all(keys.map(loadChunk)) : null;
+}
+function mountFrame(it, stage) {
+  const wait = needCode([it]);
+  if (wait) {
+    const ph = h("div", { class: "ph", text: "불러오는 중" });
+    ph.style.height = (it.h || 240) + "px";
+    stage.replaceChildren(ph);
+    wait.then(() => mountFrame(it, stage), () => { ph.textContent = CHUNK_FAIL; ph.setAttribute("role", "alert"); });
+    return;
+  }
+  const f = h("iframe", { title: it.g + " — " + it.title + " 미리보기", sandbox: "allow-scripts", loading: "lazy" });
+  f.style.height = (it.h || 240) + "px";
+  if (stage.dataset.w) f.style.maxWidth = stage.dataset.w + "px";
+  f.srcdoc = frameDoc([it], wrapSingle(it), { report: true });
+  stage.replaceChildren(f);
+  MOD.frames.set(f, { it: it, n: 0 });
+}
+window.addEventListener("message", (e) => {
+  if (!e.data || e.data.drh !== 1) return;
+  for (const [f, st] of MOD.frames) {
+    if (f.contentWindow !== e.source) continue;
+    const hgt = Math.max(60, Math.min(1200, Number(e.data.h) || 0));
+    if (st.n < 30 && Math.abs(parseFloat(f.style.height) - hgt) > 3) { st.n++; f.style.height = hgt + "px"; }
+    return;
+  }
+});
+const lazyFrames = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+  for (const en of entries) if (en.isIntersecting) { lazyFrames.unobserve(en.target); mountFrame(en.target._it, en.target); }
+}, { rootMargin: "500px 0px" }) : null;
+function refreshFrames() { for (const [f, st] of MOD.frames) { st.n = 0; f.srcdoc = frameDoc([st.it], wrapSingle(st.it), { report: true }); } }
+// React + Tailwind 코드의 검사 결과 한 줄(build.py가 보고서에서 넣은 f.rt·rn·rv·rc와 D.rtc). 색과 함께 기호·글자로 구분한다.
+// 조작 뒤 빈 화면은 닫기 버튼처럼 정상일 수 있어 실패 색을 쓰지 않는다(오류만 경고 색).
+function rtLine(it) {
+  const st = (it.f || {}).rt, c = D.rtc, rc = it.rc || [];
+  const tail = c ? [" · Tailwind " + c.tailwind, it.rn ? " · 눌러 봄 " + it.rn + "곳" : st === "실행 확인됨 · 누를 곳 없음" ? " · 누를 곳 없음" : "", " · " + c.date].join("") : "";
+  const more = rc.length ? " — " + rc.join(" / ") : "";
+  const [k, text] = !c || st === "확인하지 않음" || !st ? ["", "– 실행해 확인하지 않음(검사 기록 없음)"]
+    : st === "문제 남음" ? ["bad", "⚠ 검사에서 문제 남음: " + rc.join(" / ")]
+    : st === "한 버전에서만 확인됨" ? ["bad", "⚠ React " + it.rv + "에서만 확인됨" + tail + more]
+    : [st === "조작 뒤 달라짐" ? (rc.some((x) => x.startsWith("조작 뒤 오류")) ? "bad" : "") : "ok", "✓ 실행 확인됨 · React " + c.vers + tail + more];
+  return h("p", { class: "rtc " + k }, h("strong", { text: "React + Tailwind 코드: " }), text, c ? h("span", { class: "hint", text: " (검사한 범위는 위 \"쓰는 법\"에 있습니다)" }) : null);
+}
+function modCard(it) {
+  MOD.byId.set(it.id, it);
+  const stage = h("div", { class: "stage" }, h("div", { class: "ph", text: "미리보기 준비 중" }));
+  stage.firstChild.style.height = (it.h || 240) + "px";
+  stage._it = it;
+  if (lazyFrames) lazyFrames.observe(stage); else mountFrame(it, stage);
+  const wBtns = [["", "전체 폭"], ["390", "모바일 390"]].map(([w, label]) => h("button", { class: "btn sm", type: "button", "aria-pressed": String(w === ""), text: label, onclick: (e) => {
+    for (const b of e.currentTarget.parentNode.querySelectorAll("[data-wb]")) b.setAttribute("aria-pressed", String(b === e.currentTarget));
+    stage.dataset.w = w; const f = stage.querySelector("iframe"); if (f) f.style.maxWidth = w ? w + "px" : "";
+  }, "data-wb": "1" }));
+  const replay = h("button", { class: "btn sm", type: "button", text: it.anim ? "다시 재생" : "처음 상태로", onclick: () => mountFrame(it, stage) });
+  const inTray = () => MOD.tray.includes(it.id);
+  const trayBtn = h("button", { class: "btn sm", type: "button", "aria-pressed": String(inTray()), text: "조립대에 담기", onclick: (e) => {
+    if (inTray()) MOD.tray = MOD.tray.filter((x) => x !== it.id); else MOD.tray.push(it.id);
+    e.currentTarget.setAttribute("aria-pressed", String(inTray())); saveTray();
+  } });
+  const bs = [{ t: "위치: " + (SLOT_KO[it.slot] || it.slot) }].concat((it.fits || []).map((t) => ({ t: t, k: "info" })));
+  if (it.trigger) bs.unshift({ t: "트리거: " + it.trigger }, { t: it.technique || "" });
+  // 코드 보기는 처음 펼칠 때 만든다(사이트 모듈은 그때 유형 파일을 읽는다).
+  const codeBox = h("details", { class: "more" }, h("summary", { text: "코드 보기" }));
+  const fillCode = () => {
+    const codes = [["HTML", it.html], ["CSS", it.css]];
+    if (it.js) codes.push(["JS", it.js]);
+    if (it.rt) codes.push(["React + Tailwind", it.rt]);
+    const pre = h("pre", { class: "code", tabindex: "0" }, h("code", { text: codes[0][1] }));
+    let cur = codes[0];
+    const copyBtn = h("button", { class: "btn sm", type: "button", text: "이 코드 복사", onclick: (e) => copyText(cur[1], e.currentTarget, "이 코드 복사") });
+    const tabs = h("div", { class: "codetabs", role: "group", "aria-label": "코드 종류" }, codes.map((c, i) => h("button", { class: "btn sm", type: "button", "aria-pressed": String(i === 0), text: c[0], onclick: (e) => {
+      cur = c; pre.firstChild.textContent = c[1];
+      for (const b of e.currentTarget.parentNode.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b === e.currentTarget));
+    } })), copyBtn);
+    codeBox.append(tabs, pre, it.rt ? rtLine(it) : null);
+  };
+  codeBox.addEventListener("toggle", () => {
+    if (!codeBox.open || codeBox.dataset.filled) return;
+    codeBox.dataset.filled = "1";
+    const wait = needCode([it]);
+    if (!wait) { fillCode(); return; }
+    for (const old of codeBox.querySelectorAll(":scope > p.hint")) old.remove();  // 앞선 실패 안내
+    const note = h("p", { class: "hint", role: "status", text: "불러오는 중" });
+    codeBox.append(note);
+    wait.then(() => { note.remove(); fillCode(); }, () => { note.textContent = CHUNK_FAIL; note.setAttribute("role", "alert"); delete codeBox.dataset.filled; });
+  });
+  const body = [];
+  if (it.learn && it.learn.length) body.push({ l: "배울 점", ul: it.learn });
+  if (it.measured && it.measured.length) body.push({ l: "원본에서 잰 값", ul: it.measured });
+  if (it.use) body.push({ l: "쓰는 상황", p: it.use });
+  if (it.avoid) body.push({ l: "피할 상황", p: it.avoid });
+  if (it.timing) body.push({ l: "지속 시간·이징", p: it.timing });
+  if (it.support) body.push({ l: "브라우저 지원", p: it.support });
+  if (it.notes) body.push({ l: "구현 메모", p: it.notes });
+  return h("article", { class: "card" },
+    h("h3", { text: it.title }),
+    badges(bs.filter((b) => b.t)),
+    it.summary ? h("p", { class: "lead", text: it.summary }) : null,
+    stage,
+    h("div", { class: "mtools" }, wBtns, replay, trayBtn),
+    it.cap ? h("details", { class: "more" }, h("summary", { text: "원본 화면 조각과 견줘 보기" }),
+      h("img", { class: "cap", src: it.cap, loading: "lazy", alt: it.g + " 원본의 " + (it.el || "") + " 화면 조각(참고용 캡처)" }),
+      h("p", { class: "hint", text: "원본 사이트를 " + (it.seen || "") + "에 찍은 화면입니다. 구현은 이 화면을 보고 잰 값으로 새로 쓴 것입니다. 이름·연락처는 가상의 것으로, 알아볼 수 있는 로고 그림은 일반 도형으로 바꿨고, 문구에는 원본을 참고해 옮기거나 각색한 것이 있습니다." })) : null,
+    body.map(block),
+    codeBox);
+}
+function saveTray() {
+  try { localStorage.setItem("drh-tray-" + D.file, JSON.stringify(MOD.tray)); } catch (e) { /* 저장이 막혀도 이번 화면에서는 동작한다 */ }
+  $("tray").hidden = MOD.tray.length === 0;
+  $("trayCount").textContent = "조립대 " + MOD.tray.length + "개";
+}
+function trayMods() { return MOD.tray.map((id) => MOD.all.get(id)).filter(Boolean); }
+function renderAsm() {
+  const mods = trayMods();
+  const list = $("asmList");
+  list.replaceChildren();
+  mods.forEach((m, i) => {
+    const move = (d) => { const j = i + d; if (j < 0 || j >= MOD.tray.length) return; const t = MOD.tray[i]; MOD.tray[i] = MOD.tray[j]; MOD.tray[j] = t; saveTray(); renderAsm(); };
+    list.append(h("li", {}, h("span", { text: m.g + " — " + m.title }), h("span", { class: "hint", text: "위치: " + (SLOT_KO[m.slot] || m.slot) }),
+      h("span", { class: "mtools" },
+        h("button", { class: "btn sm", type: "button", text: "위로", "aria-label": m.title + " 위로", disabled: i === 0, onclick: () => move(-1) }),
+        h("button", { class: "btn sm", type: "button", text: "아래로", "aria-label": m.title + " 아래로", disabled: i === mods.length - 1, onclick: () => move(1) }),
+        h("button", { class: "btn sm", type: "button", text: "빼기", "aria-label": m.title + " 빼기", onclick: () => { MOD.tray = MOD.tray.filter((x) => x !== m.id); saveTray(); renderAsm(); syncTrayButtons(); } }))));
+  });
+  if (!mods.length) list.append(h("li", { text: "담은 모듈이 없습니다. 목록에서 \"조립대에 담기\"를 누르세요." }));
+  const wait = needCode(mods);
+  const note = $("asmNote");
+  if (!wait) { note.textContent = ""; $("asmFrame").srcdoc = frameDoc(mods, composeBody(mods), {}); return; }
+  note.textContent = "불러오는 중";
+  $("asmFrame").srcdoc = "";
+  wait.then(() => { if (!$("asm").hidden) renderAsm(); }, () => { note.textContent = CHUNK_FAIL; });
+}
+function syncTrayButtons() {
+  for (const b of document.querySelectorAll("#list .mtools button")) if (b.textContent === "조립대에 담기") {
+    const art = b.closest("article"); const id = art && art.dataset.mid; if (id) b.setAttribute("aria-pressed", String(MOD.tray.includes(id)));
+  }
+}
+function setupModules(app) {
+  MOD.all = new Map(D.items.map((it) => [it.id, it]));
+  try { MOD.tray = (JSON.parse(localStorage.getItem("drh-tray-" + D.file)) || []).filter((id) => MOD.all.has(id)); } catch (e) { MOD.tray = []; }
+  MOD.useSite = !!D.themes;
+  const sel = h("select", { id: "palSel" }, D.themes ? h("option", { value: "site", text: "원본 사이트 테마 (사이트마다 다름)" }) : null, h("option", { value: "", text: "기본 토큰 (라이트)" }), h("option", { value: "dark", text: "기본 토큰 (다크)" }),
+    (D.palettes || []).map((p, i) => h("option", { value: String(i), text: p.name })));
+  const KEY = { bg: "bg", surface: "surface", border: "border", text: "text", textMuted: "text-muted", primary: "primary", onPrimary: "on-primary", accent: "accent", success: "success", warning: "warning", danger: "danger", info: "info" };
+  sel.addEventListener("change", () => {
+    MOD.useSite = sel.value === "site";
+    const p = (D.palettes || [])[sel.value];
+    MOD.theme = p ? p.mode : sel.value === "dark" ? "dark" : "light";
+    MOD.override = p ? ":root[data-theme] {\n" + Object.keys(KEY).filter((k) => p.roles[k]).map((k) => "  --color-" + KEY[k] + ": " + p.roles[k] + ";").join("\n") + "\n}" : "";
+    refreshFrames();
+  });
+  const tokBtn = h("button", { class: "btn", type: "button", text: "tokens.css 복사", onclick: (e) => copyText(D.tokens, e.currentTarget, "tokens.css 복사") });
+  const guide = h("details", { class: "guide" }, h("summary", { text: "쓰는 법 — HTML + CSS로 쓰기, 색 세트 바꾸기, 조립하기, React + Tailwind로 쓰기" }));
+  for (const s of D.guide || []) {
+    guide.append(h("h3", { text: s.h }));
+    for (const p of s.p || []) guide.append(h("p", { text: p }));
+    if (s.ul) guide.append(h("ul", {}, s.ul.map((x) => h("li", { text: x }))));
+    if (s.code) guide.append(h("pre", { class: "code", tabindex: "0" }, h("code", { text: s.code })));
+  }
+  app.append(guide, h("div", { class: "modtools" }, h("label", { class: "field" }, "모든 미리보기에 입힐 색 세트", sel), tokBtn,
+    h("a", { class: "btn", href: "modules/tokens.css", text: "tokens.css 파일 열기" })));
+  $("trayOpen").addEventListener("click", () => { MOD.asmFrom = document.activeElement; $("asm").hidden = false; renderAsm(); $("asmClose").focus(); });
+  $("trayClear").addEventListener("click", () => { MOD.tray = []; saveTray(); syncTrayButtons(); });
+  const closeAsm = () => { $("asm").hidden = true; $("asmFrame").srcdoc = ""; if (MOD.asmFrom && document.contains(MOD.asmFrom)) MOD.asmFrom.focus(); };
+  $("asmClose").addEventListener("click", closeAsm);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("asm").hidden) closeAsm(); });
+  $("asmCopy").addEventListener("click", (e) => {
+    const mods = trayMods(), btn = e.currentTarget, copy = () => copyText(frameDoc(mods, composeBody(mods), { standalone: true }), btn, "전체 코드 복사");
+    const wait = needCode(mods);
+    if (!wait) { copy(); return; }
+    btn.textContent = "불러오는 중";
+    wait.then(copy, () => { btn.textContent = "전체 코드 복사"; $("asmNote").textContent = CHUNK_FAIL; });
+  });
+  for (const b of document.querySelectorAll("#asm [data-aw]")) b.addEventListener("click", () => {
+    for (const o of document.querySelectorAll("#asm [data-aw]")) o.setAttribute("aria-pressed", String(o === b));
+    $("asmFrame").style.maxWidth = b.dataset.aw ? b.dataset.aw + "px" : "";
+  });
+  saveTray();
+}
+const CARD = { ref: refCard, note: noteCard, pal: palCard, mod: modCard };
+
+
+// ---------- 목록·검색·필터 ----------
+function hay(it) {
+  const parts = [];
+  (function walk(v) {
+    if (typeof v === "string") parts.push(v);
+    else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === "object") for (const k in v) if (!["url", "u", "html", "css", "js", "rt", "ck", "rc", "rn", "rv"].includes(k)) walk(v[k]);  // "rt"는 코드와 f.rt(React 검사 필터 값)를 함께 뺀다. rc·rn·rv는 검사 결과 칸
+  })(it);
+  return parts.join(" ").toLowerCase();
+}
+function listPage() {
+  const items = D.items;  // 검색용 글(_h)은 처음 검색할 때 만든다(여는 시간을 줄인다)
+  const state = { q: "" };
+  const app = $("app");
+  const search = h("input", { type: "search", id: "q", placeholder: "이름·설명·태그", autocomplete: "off" });
+  const controls = h("div", { class: "controls", role: "search" }, h("label", { class: "field search" }, "검색", search));
+  const selects = {};
+  for (const f of D.facets) {
+    state[f.key] = "";
+    const sel = h("select", { id: "f-" + f.key });
+    selects[f.key] = sel;
+    sel.addEventListener("change", () => { state[f.key] = sel.value; render(); });
+    controls.append(h("label", { class: "field" }, f.label, sel));
+  }
+  const reset = h("button", { class: "btn", type: "button", text: "조건 지우기" });
+  const count = h("p", { class: "count", role: "status", "aria-live": "polite" });
+  controls.append(reset, count);
+  const toc = h("details", { class: "toc" }, h("summary", { text: "유형 목록 — 바로가기" }), h("ul", { id: "toc" }));
+  const list = h("div", { id: "list" });
+  // 카드는 STEP개씩 그린다. 목록 끝의 "모두 보기" 버튼이 화면 가까이 오면 다음 STEP개를 더 그린다.
+  const STEP = 60;
+  const more = h("button", { class: "btn", type: "button", id: "more" });
+  if (D.tokens) setupModules(app);
+  app.append(controls, toc, list, h("p", {}, more));
+
+  const match = (it, skip) => {
+    if (state.q && !(it._h || (it._h = hay(it))).includes(state.q)) return false;
+    for (const f of D.facets) {
+      if (f.key === skip || !state[f.key]) continue;
+      const fv = (it.f || {})[f.key];
+      if (Array.isArray(fv) ? !fv.includes(state[f.key]) : fv !== state[f.key]) return false;
+    }
+    return true;
+  };
+  function fillSelects() {
+    for (const f of D.facets) {
+      const counts = new Map();
+      for (const it of items) {
+        const fv = (it.f || {})[f.key];
+        if (fv && match(it, f.key)) for (const v of Array.isArray(fv) ? fv : [fv]) counts.set(v, (counts.get(v) || 0) + 1);
+      }
+      const order = f.order || [...counts.keys()].sort((a, b) => a.localeCompare(b, "ko"));
+      const sel = selects[f.key];
+      sel.replaceChildren(h("option", { value: "", text: "전체" }));
+      for (const v of order) {
+        if (!counts.has(v) && v !== state[f.key]) continue;
+        sel.append(h("option", { value: v, text: v + " (" + (counts.get(v) || 0) + ")" }));
+      }
+      sel.value = state[f.key];
+    }
+  }
+  // 사이트 설명 본문은 유형 파일에 있다 — 처음 펼칠 때 읽는다.
+  function lazyInfo(g, key) {
+    const d = h("details", { class: "more" }, h("summary", { text: "구성·설계 지침·접근성·출처" }));
+    d.addEventListener("toggle", () => {
+      if (!d.open || d.dataset.filled) return;
+      d.dataset.filled = "1";
+      for (const old of d.querySelectorAll(":scope > p.hint")) old.remove();
+      const note = h("p", { class: "hint", role: "status", text: "불러오는 중" });
+      d.append(note);
+      loadChunk(key).then(() => { note.remove(); d.append(...(CHUNK.got.get(key).gb[g] || []).map(block)); },
+        () => { note.textContent = CHUNK_FAIL; note.setAttribute("role", "alert"); delete d.dataset.filled; });
+    });
+    return d;
+  }
+  // 그릴 차례: 유형 순서대로 늘어놓은 결과(queue)와 지금까지 그린 수(drawn). 검색·필터·개수는 queue 전체 기준이다.
+  let queue = [], drawn = 0, grids = new Map(), gsize = new Map(), gidx = new Map();
+  function draw(n) {
+    const end = Math.min(queue.length, drawn + n);
+    for (; drawn < end; drawn++) {
+      const it = queue[drawn];
+      let grid = grids.get(it.g);
+      if (!grid) {
+        const i = gidx.get(it.g), gi = (D.ginfo || {})[it.g];
+        grid = h("div", { class: "grid" + (it.t === "ref" ? "" : it.t === "mod" ? " mods" : " wide") });
+        list.append(h("section", { class: "group", id: "g" + i, "aria-labelledby": "gh" + i },
+          h("h2", { id: "gh" + i }, it.g, h("span", { text: gsize.get(it.g) + "개" })),
+          gi ? h("div", { class: "ginfo" }, h("p", { text: gi.what }), gi.body && gi.body.length ? h("details", { class: "more" }, h("summary", { text: "구성·설계 지침·접근성·출처" }), gi.body.map(block)) : gi.ck ? lazyInfo(it.g, gi.ck) : null) : null,
+          grid));
+        grids.set(it.g, grid);
+      }
+      const c = CARD[it.t](it);
+      if (it.t === "mod") c.dataset.mid = it.id;
+      grid.append(c);
+    }
+    more.hidden = drawn >= queue.length;
+    more.textContent = "나머지 " + (queue.length - drawn) + "개 모두 보기";
+  }
+  const moreObs = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    if (!entries.some((en) => en.isIntersecting)) return;
+    draw(STEP);
+    moreObs.unobserve(more);
+    if (!more.hidden) moreObs.observe(more);  // 다시 걸면 바로 한 번 더 알려 준다 — 아직 화면 가까이면 이어서 그린다
+  }, { rootMargin: "0px 0px 1200px 0px" }) : null;
+  more.addEventListener("click", () => {
+    const first = drawn;
+    draw(Infinity);
+    const c = list.querySelectorAll("article.card")[first];
+    if (c) { c.tabIndex = -1; c.focus(); }
+  });
+  function render() {
+    fillSelects();
+    const shown = items.filter((it) => match(it));
+    const groups = new Map();
+    for (const it of shown) { if (!groups.has(it.g)) groups.set(it.g, []); groups.get(it.g).push(it); }
+    const order = D.groups.filter((g) => groups.has(g));
+    const tocUl = $("toc");
+    MOD.frames.clear();
+    tocUl.replaceChildren();
+    list.replaceChildren();
+    queue = []; drawn = 0; grids = new Map(); gsize = new Map(); gidx = new Map();
+    order.forEach((g, i) => {
+      const arr = groups.get(g);
+      gsize.set(g, arr.length); gidx.set(g, i);
+      const upto = queue.length + arr.length;
+      queue.push(...arr);
+      // 아직 그리지 않은 유형으로 가는 바로가기: 그 유형까지 그린 뒤 이동한다.
+      tocUl.append(h("li", {}, h("a", { href: "#g" + i, onclick: () => { if (drawn < upto) draw(upto - drawn); } }, g, h("span", { text: String(arr.length) }))));
+    });
+    draw(moreObs ? STEP : Infinity);
+    if (moreObs) { moreObs.unobserve(more); if (!more.hidden) moreObs.observe(more); }
+    if (!shown.length) list.append(h("p", { class: "empty", text: "조건에 맞는 항목이 없습니다. 검색어를 줄이거나 \"조건 지우기\"를 누르세요." }));
+    count.textContent = shown.length === items.length ? "전체 " + items.length + "개" : items.length + "개 중 " + shown.length + "개";
+  }
+  const q0 = new URLSearchParams(location.search).get("q");
+  if (q0) { search.value = q0; state.q = q0.trim().toLowerCase(); }
+  let timer = 0;
+  search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => { state.q = search.value.trim().toLowerCase(); render(); }, 150); });
+  reset.addEventListener("click", () => { state.q = ""; search.value = ""; for (const f of D.facets) state[f.key] = ""; render(); search.focus(); });
+  render();
+}
+function indexPage() {
+  const app = $("app");
+  app.append(h("ul", { class: "topiclist" }, D.topics.map((t) => h("li", {}, h("a", { class: "card", href: t.file },
+    h("h3", { text: t.title }), h("span", { class: "n", text: t.count.toLocaleString("ko-KR") + "개" }), h("p", { class: "lead", text: t.desc }),
+    h("p", { class: "hint", text: "같은 내용의 Markdown: " + t.md }))))));
+  const info = h("div", { class: "info" });
+  for (const s of D.info) {
+    info.append(h("h2", { text: s.h }));
+    for (const p of s.p || []) info.append(h("p", { text: p }));
+    if (s.ul) info.append(h("ul", {}, s.ul.map((x) => h("li", { text: x }))));
+  }
+  app.append(info);
+}
+if (D.kind === "index") indexPage(); else listPage();
+</script>
+</body>
+</html>

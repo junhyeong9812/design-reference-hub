@@ -1,0 +1,18 @@
+# 공개하지 않는 원본 — 누가 이 폴더에 복사해 넣어도 올라가지 않게
+captures/
+raw/
+tools/
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# 편집기 · 도구가 남기는 폴더
+.claude/
+
+# 파이썬 · OS 의 찌꺼기
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
